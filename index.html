@@ -1,24 +1,144 @@
 
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website cá nhân</title>
+    <title>VGU - BIS</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f4f8;
-            text-align: center;
-            padding: 80px 20px;
+        * {
+            box-sizing: border-box;
         }
-        h1 {
-            color: #163b65;
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            color: #333;
+        }
+        header {
+            background: #a51c30;
+            color: white;
+            padding: 25px 8%;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+        nav {
+            background: #801426;
+            padding: 15px 8%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .hero {
+            background: #ffffff;
+            padding: 80px 8%;
+            text-align: center;
+        }
+        .hero h1 {
+            color: #a51c30;
+            font-size: 42px;
+        }
+        .hero p {
+            font-size: 20px;
+            color: #555;
+        }
+        .button {
+            display: inline-block;
+            background: #a51c30;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 4px solid #a51c30;
+            box-shadow: 0 4px 12px #0000000d;
+        }
+        .card h2 {
+            color: #a51c30;
+        }
+        footer {
+            background: #801426;
+            color: white;
+            text-align: center;
+            padding: 25px;
         }
     </style>
 </head>
 <body>
-    <h1>Welcome to my website!</h1>
-    <p>Xin chào! Đây là website đầu tiên của tôi.</p>
+
+<header>
+    <h1>VGU - BIS</h1>
+    <p>Vietnamese-German University</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#news">News & Events</a>
+    <a href="#resources">Resources</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Welcome to VGU-BIS</h1>
+    <p>Connecting Knowledge, People and Opportunities</p>
+    <a class="button" href="#about">Explore More</a>
+</section>
+
+<main class="container">
+    <div class="cards">
+
+        <section class="card" id="about">
+            <h2>About Us</h2>
+            <p>Discover VGU-BIS and our activities.</p>
+        </section>
+
+        <section class="card" id="news">
+            <h2>News & Events</h2>
+            <p>Stay updated with the latest news and upcoming events.</p>
+        </section>
+
+        <section class="card" id="resources">
+            <h2>Resources</h2>
+            <p>Access useful information, documents and guidelines.</p>
+        </section>
+
+        <section class="card" id="contact">
+            <h2>Contact</h2>
+            <p>Vietnamese-German University</p>
+            <a href="https://vgu.edu.vn/">Visit VGU Website</a>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <p>VGU - BIS | Vietnamese-German University</p>
+</footer>
+
 </body>
 </html>
