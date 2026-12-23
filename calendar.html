@@ -4,15 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Academic Calendar | BIS Student Portal</title>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 <style>
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #f3f4f6;
     color: #333;
 }
+
 header {
     background: white;
     padding: 25px 6%;
@@ -20,87 +29,429 @@ header {
     align-items: center;
     gap: 25px;
 }
+
 header img {
-    width: 150px;
+    width: 160px;
+    max-height: 110px;
+    object-fit: contain;
 }
+
 header h1 {
     color: #a51c30;
+    margin: 0 0 10px;
 }
+
+header p {
+    margin: 5px 0;
+    color: #555;
+}
+
 nav {
     background: #a51c30;
     padding: 18px 6%;
 }
+
 nav a {
     color: white;
     text-decoration: none;
+    font-weight: bold;
 }
+
 main {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: auto;
-    padding: 30px 20px;
+    padding: 35px 20px;
 }
-.panel {
+
+.page-title {
+    color: #a51c30;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.year {
     background: white;
-    padding: 25px;
+    border: 1px solid #ddd;
     border-radius: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+    overflow: hidden;
 }
-h2 {
+
+summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "\f078";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 14px;
+    margin-left: auto;
+    color: #777;
+}
+
+details[open] > summary::after {
+    content: "\f077";
+}
+
+.year > summary {
+    padding: 22px;
+    color: #a51c30;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.year > summary:hover {
+    background: #fff5f6;
+}
+
+.year-content {
+    padding: 0 20px 20px;
+}
+
+.semester {
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    margin-top: 14px;
+    overflow: hidden;
+}
+
+.semester > summary {
+    background: #f8f8f8;
+    padding: 18px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.semester > summary i {
     color: #a51c30;
 }
+
+.timetable-list {
+    padding: 5px 18px;
+}
+
+.timetable {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.timetable:last-child {
+    border-bottom: none;
+}
+
+.file-icon {
+    font-size: 24px;
+    color: #a51c30;
+}
+
+.file-name {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.status {
+    color: #888;
+    font-size: 13px;
+}
+
+.file-link {
+    color: #a51c30;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.file-link:hover {
+    text-decoration: underline;
+}
+
+.empty {
+    padding: 15px;
+    color: #777;
+    font-size: 15px;
+}
+
 footer {
     background: #801426;
     color: white;
     padding: 25px;
     text-align: center;
 }
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .year > summary {
+        font-size: 18px;
+    }
+
+    .semester > summary {
+        font-size: 16px;
+    }
+
+    .year-content {
+        padding: 0 10px 10px;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
+
     <img src="BIS%20logo%20new.jpg" alt="BIS Logo">
+
     <div>
         <h1>BIS Student Portal</h1>
         <p>Master of Business Information Systems</p>
+        <p>Vietnamese-German University</p>
     </div>
+
 </header>
 
 <nav>
-    <a href="index.html">← Back to Home</a>
+    <a href="index.html">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </a>
 </nav>
 
 <main>
 
-    <h1>Academic Calendar</h1>
-    <p>Academic schedules and important dates for BIS students.</p>
+    <h1 class="page-title">Academic Calendar</h1>
 
-    <section class="panel">
-        <h2>Academic Year 2026–2027</h2>
-        <p>Academic calendar will be updated soon.</p>
-    </section>
+    <p class="description">
+        Academic Timetable for BIS students.
+    </p>
 
-    <section class="panel">
-        <h2>Class Schedule</h2>
-        <p>Class schedules will be updated soon.</p>
-    </section>
-
-    <section class="panel">
-        <h2>Examination Schedule</h2>
-        <p>Examination schedules will be updated soon.</p>
-    </section>
-
-    <section class="panel">
-        <h2>Important Deadlines</h2>
-        <p>Important deadlines will be updated soon.</p>
-    </section>
+    <div id="academic-years"></div>
 
 </main>
 
 <footer>
-    BIS Student Portal | Vietnamese-German University
+    <p>BIS Student Portal</p>
+    <p>Vietnamese-German University</p>
 </footer>
+
+<script>
+
+// TIMETABLE DATA
+
+const timetableData = {
+
+    "2026-2027": {
+
+        winter: [
+
+            {
+                title: "Timetable_Semester 1: BIS2026",
+                file: ""
+            },
+
+            {
+                title: "Timetable_Semester 3: BIS2025",
+                file: ""
+            }
+
+        ],
+
+        summer: [
+
+            {
+                title: "Timetable_Semester 2: BIS2026",
+                file: ""
+            },
+
+            {
+                title: "Timetable_Semester 4: BIS2025",
+                file: ""
+            }
+
+        ]
+
+    }
+
+};
+
+
+// ACADEMIC YEAR SETTINGS
+
+const firstYear = 2026;
+
+const today = new Date();
+
+const currentAcademicYear =
+    today.getMonth() >= 8
+    ? today.getFullYear()
+    : today.getFullYear() - 1;
+
+const lastYear = Math.max(
+    2027,
+    currentAcademicYear
+);
+
+
+// CREATE TIMETABLE LIST
+
+function createTimetableList(items) {
+
+    if (!items || items.length === 0) {
+
+        return `
+            <p class="empty">
+                Timetables will be updated soon.
+            </p>
+        `;
+
+    }
+
+    return items.map(item => `
+
+        <div class="timetable">
+
+            <i class="fa-regular fa-file-pdf file-icon"></i>
+
+            <div class="file-name">
+
+                ${item.title}
+
+                ${item.file ? "" : `
+                    <div class="status">
+                        To be updated
+                    </div>
+                `}
+
+            </div>
+
+            ${item.file ? `
+
+                <a class="file-link"
+                   href="${item.file}"
+                   target="_blank"
+                   rel="noopener">
+                    View
+                </a>
+
+                <a class="file-link"
+                   href="${item.file}"
+                   download>
+                    Download
+                </a>
+
+            ` : ""}
+
+        </div>
+
+    `).join("");
+
+}
+
+
+// CREATE ACADEMIC YEAR MENUS
+
+const container =
+    document.getElementById("academic-years");
+
+for (let year = firstYear; year <= lastYear; year++) {
+
+    const yearKey = `${year}-${year + 1}`;
+
+    const data = timetableData[yearKey] || {};
+
+    const yearMenu = document.createElement("details");
+
+    yearMenu.className = "year";
+
+    if (year === currentAcademicYear) {
+        yearMenu.open = true;
+    }
+
+    yearMenu.innerHTML = `
+
+        <summary>
+
+            <i class="fa-regular fa-calendar-days"></i>
+
+            Academic Year ${year}–${year + 1}
+
+        </summary>
+
+        <div class="year-content">
+
+            <details class="semester">
+
+                <summary>
+
+                    <i class="fa-regular fa-snowflake"></i>
+
+                    Winter Semester
+
+                </summary>
+
+                <div class="timetable-list">
+
+                    ${createTimetableList(data.winter)}
+
+                </div>
+
+            </details>
+
+            <details class="semester">
+
+                <summary>
+
+                    <i class="fa-regular fa-sun"></i>
+
+                    Summer Semester
+
+                </summary>
+
+                <div class="timetable-list">
+
+                    ${createTimetableList(data.summer)}
+
+                </div>
+
+            </details>
+
+        </div>
+
+    `;
+
+    container.appendChild(yearMenu);
+
+}
+
+</script>
 
 </body>
 </html>
