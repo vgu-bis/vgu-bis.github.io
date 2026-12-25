@@ -1,1 +1,371 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum &amp; Orientation | BIS Student Portal</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2f3f5;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            padding: 25px 5%;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        header img {
+            width: 100px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        header h1 {
+            color: #a51c30;
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        nav {
+            background: #a51c30;
+            padding: 15px 5%;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: auto;
+            padding: 30px 25px 60px;
+        }
+
+        h2 {
+            color: #a51c30;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        details {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 24px;
+            cursor: pointer;
+            color: #a51c30;
+            font-size: 23px;
+            font-weight: bold;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "\f078";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 15px;
+            color: #777;
+            margin-left: auto;
+        }
+
+        details[open] > summary::after {
+            transform: rotate(180deg);
+        }
+
+        details[open] > summary {
+            border-bottom: 1px solid #ddd;
+        }
+
+        .document {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .document:last-child {
+            border-bottom: none;
+        }
+
+        .pdf-icon {
+            color: #a51c30;
+            font-size: 30px;
+        }
+
+        .document-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .document-title {
+            font-size: 18px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 18px;
+        }
+
+        .actions a {
+            color: #a51c30;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .actions a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #a51c30;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+                gap: 12px;
+            }
+
+            header img {
+                width: 70px;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+
+            header p {
+                font-size: 12px;
+            }
+
+            main {
+                padding: 20px 15px 40px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            summary {
+                font-size: 20px;
+                padding: 18px;
+            }
+
+            .document {
+                flex-wrap: wrap;
+                padding: 18px;
+            }
+
+            .actions {
+                width: 100%;
+                padding-left: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="BIS%20logo%20new.jpg" alt="BIS Logo">
+
+    <div>
+        <h1>BIS Student Portal</h1>
+        <p>Master of Business Information Systems</p>
+        <p>Vietnamese-German University</p>
+    </div>
+</header>
+
+<nav>
+    <a href="index.html">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </a>
+</nav>
+
+<main>
+
+    <h2>Curriculum &amp; Orientation</h2>
+
+    <p class="subtitle">
+        Curriculum and orientation materials for BIS students.
+    </p>
+
+    <details open>
+
+        <summary>
+            <i class="fa-solid fa-graduation-cap"></i>
+            Curriculum
+        </summary>
+
+        <div id="curriculum-list"></div>
+
+    </details>
+
+    <details open>
+
+        <summary>
+            <i class="fa-solid fa-compass"></i>
+            Orientation
+        </summary>
+
+        <div id="orientation-list"></div>
+
+    </details>
+
+</main>
+
+<footer>
+    BIS Student Portal | Vietnamese-German University
+</footer>
+
+<script>
+
+    const curriculumData = [
+
+        {
+            title: "BIS Curriculum",
+            description: "Applicable to all BIS intakes",
+            file: "curriculum/BIS_Curriculum.pdf"
+        },
+
+        {
+            title: "BIS Module Handbook",
+            description: "Detailed module descriptions and curriculum",
+            file: "curriculum/BIS_Module%20Handbook.pdf"
+        }
+
+    ];
+
+    const orientationData = [
+
+        {
+            title: "Orientation_BIS2026",
+            description: "",
+            file: "orientation/BIS2026_Orientation.pdf"
+        },
+
+        {
+            title: "Orientation_BIS2025",
+            description: "",
+            file: ""
+        }
+
+    ];
+
+    function renderDocuments(data, containerId) {
+
+        const container = document.getElementById(containerId);
+
+        container.innerHTML = data.map(item => `
+
+            <div class="document">
+
+                <i class="fa-solid fa-file-pdf pdf-icon"></i>
+
+                <div class="document-info">
+
+                    <div class="document-title">
+                        ${item.title}
+                    </div>
+
+                    ${item.description ? `
+                        <div class="description">
+                            ${item.description}
+                        </div>
+                    ` : ""}
+
+                    ${!item.file ? `
+                        <div class="description">
+                            To be updated
+                        </div>
+                    ` : ""}
+
+                </div>
+
+                ${item.file ? `
+
+                    <div class="actions">
+
+                        <a href="${item.file}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View
+                        </a>
+
+                        <a href="${item.file}" download>
+                            Download
+                        </a>
+
+                    </div>
+
+                ` : ""}
+
+            </div>
+
+        `).join("");
+
+    }
+
+    renderDocuments(curriculumData, "curriculum-list");
+
+    renderDocuments(orientationData, "orientation-list");
+
+</script>
+
+</body>
+</html>
