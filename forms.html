@@ -1,1 +1,785 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms & Guidelines | BIS Student Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f4f6;
+            color: #333;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 5px solid #a51c30;
+            padding: 22px;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 120px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        .header-text h1 {
+            color: #a51c30;
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .header-text p {
+            margin: 4px 0;
+            color: #666;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .back-home {
+            display: inline-block;
+            background: #a51c30;
+            color: white;
+            padding: 9px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .back-home:hover {
+            background: #821626;
+        }
+
+        .page-title {
+            color: #a51c30;
+            font-size: 30px;
+            margin: 0 0 5px;
+        }
+
+        .page-description {
+            color: #666;
+            margin: 0 0 25px;
+        }
+
+        details.section {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.07);
+            border-left: 5px solid #a51c30;
+            overflow: hidden;
+        }
+
+        summary {
+            cursor: pointer;
+            list-style: none;
+            position: relative;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .section > summary {
+            padding: 20px 45px 20px 22px;
+        }
+
+        summary::after {
+            content: "+";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #a51c30;
+        }
+
+        details[open] > summary::after {
+            content: "−";
+        }
+
+        summary:hover {
+            background: #fafafa;
+        }
+
+        .section-title {
+            display: block;
+            font-size: 20px;
+            font-weight: bold;
+            color: #a51c30;
+        }
+
+        .section-subtitle {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .section-content {
+            padding: 20px 24px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .section-content p {
+            margin: 0 0 15px;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .link {
+            color: #a51c30;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .link:hover {
+            color: #721323;
+        }
+
+        h3 {
+            color: #a51c30;
+            font-size: 16px;
+            margin: 0 0 12px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #e5e7eb;
+            margin: 20px 0;
+        }
+
+        .email-subject {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .copy-button {
+            background: #a51c30;
+            color: white;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .copy-button:hover {
+            background: #821626;
+        }
+
+        details.subsection {
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        details.subsection:last-child {
+            margin-bottom: 0;
+        }
+
+        .subsection > summary {
+            background: #f8f8f8;
+            padding: 14px 42px 14px 16px;
+            font-weight: bold;
+            color: #a51c30;
+            font-size: 16px;
+        }
+
+        .subsection-content {
+            padding: 18px;
+        }
+
+        .document {
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .document:first-child {
+            padding-top: 0;
+        }
+
+        .document:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .document-title {
+            font-size: 15px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .document-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .document-button {
+            display: inline-block;
+            border: 1px solid #a51c30;
+            color: #a51c30;
+            background: white;
+            padding: 6px 17px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .document-button:hover {
+            background: #a51c30;
+            color: white;
+        }
+
+        ul {
+            padding-left: 22px;
+            margin: 10px 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        .dates {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .date-card {
+            background: #f3f4f6;
+            padding: 18px;
+            border-radius: 7px;
+            border-left: 4px solid #a51c30;
+        }
+
+        .date-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .date-value {
+            color: #a51c30;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .reference-note {
+            background: #f8f8f8;
+            border-left: 3px solid #a51c30;
+            padding: 12px 16px;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            padding: 25px 15px;
+        }
+
+        @media (max-width: 600px) {
+            .header-content {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .header-text h1 {
+                font-size: 21px;
+            }
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .section-content {
+                padding: 18px;
+            }
+
+            .dates {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <img src="BIS%20logo%20new.jpg"
+             alt="BIS Logo"
+             class="logo">
+
+        <div class="header-text">
+            <h1>Master of Business Information Systems</h1>
+            <p>BIS Student Portal</p>
+            <p>Vietnamese-German University</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <a href="index.html" class="back-home">
+        ← Back to Home
+    </a>
+
+    <h2 class="page-title">Forms &amp; Guidelines</h2>
+
+    <p class="page-description">
+        Essential forms, regulations and administrative
+        guidelines for BIS students.
+    </p>
+
+
+    <!-- 1. ACADEMIC DOCUMENTS -->
+
+    <details class="section">
+
+        <summary>
+            <span class="section-title">
+                Academic Documents
+            </span>
+            <span class="section-subtitle">
+                Forms and request procedures
+            </span>
+        </summary>
+
+        <div class="section-content">
+
+            <p>
+                Guidelines for students to request academic documents.
+                <a class="link"
+                   href="https://vgu.edu.vn/en/students/student-form/?id-bai-viet=10997250&amp;pagedown=0&amp;pid=CmsHienThiBaiViet_WAR_cmsportlet_INSTANCE_3ttomlB4UobM&amp;reCall=1&amp;title=Huong-dan-sinh-vien-hoc-vien-dang-ky-cap-cac-giay-xac-nhan-qua-trinh-hoc-tap-khi-co-nhu-cau"
+                   target="_blank"
+                   rel="noopener noreferrer">LINK</a>.
+            </p>
+
+            <p>
+                Guidelines for students to request testimony
+                and reference letters.
+                <a class="link"
+                   href="https://vgu.edu.vn/en/students/student-form/?title=Huong-dan-dang-ky-cap-Giap-xac-nhan-va-Giay-gioi-thieu-danh-cho-sinh-vien-hoc-vien&amp;id-bai-viet=6225139&amp;pid=CmsHienThiBaiViet_WAR_cmsportlet_INSTANCE_3ttomlB4UobM&amp;reCall=1&amp;pagedown=0"
+                   target="_blank"
+                   rel="noopener noreferrer">LINK</a>.
+            </p>
+
+        </div>
+    </details>
+
+
+    <!-- 2. ENGLISH CERTIFICATE SUBMISSION -->
+
+    <details class="section">
+
+        <summary>
+            <span class="section-title">
+                English Certificate Submission
+            </span>
+            <span class="section-subtitle">
+                Submission to ASA
+            </span>
+        </summary>
+
+        <div class="section-content">
+
+            <h3><u>Option 1: Direct Submission</u></h3>
+
+            <p>
+                Submit 01 photocopy (notarization not required)
+                at the Academic and Student Affairs Office
+                (Room 218 – Administration Building – VGU Campus).
+            </p>
+
+            <hr>
+
+            <h3><u>Option 2: Online Submission</u></h3>
+
+            <p>
+                Send a scan/photo of the certificate to
+                <a class="link"
+                   href="mailto:asa.ticket@vgu.edu.vn">
+                    asa.ticket@vgu.edu.vn
+                </a>
+                with the following subject line:
+            </p>
+
+            <div class="email-subject">
+
+                <span id="emailSubject">
+                    LPC_Student ID_Program-Intake
+                </span>
+
+                <button type="button"
+                        class="copy-button"
+                        onclick="copySubject(this)">
+                    Copy
+                </button>
+
+            </div>
+
+        </div>
+    </details>
+
+
+    <!-- 3. RULES AND REGULATIONS -->
+
+    <details class="section">
+
+        <summary>
+            <span class="section-title">
+                Rules and Regulations
+            </span>
+            <span class="section-subtitle">
+                General and program-specific regulations
+            </span>
+        </summary>
+
+        <div class="section-content">
+
+            <details class="subsection">
+
+                <summary>All General Regulations</summary>
+
+                <div class="subsection-content">
+
+                    VGU Academic Regulations.
+                    <a class="link"
+                       href="https://vgu.edu.vn/en/academic-regulations"
+                       target="_blank"
+                       rel="noopener noreferrer">LINK</a>.
+
+                </div>
+            </details>
+
+            <details class="subsection">
+
+                <summary>
+                    Academic Regulations for BIS Students
+                </summary>
+
+                <div class="subsection-content">
+
+                    <div class="document">
+
+                        <div class="document-title">
+                            General Examination Regulation of VGU
+                        </div>
+
+                        <div class="document-actions">
+
+                            <a class="document-button"
+                               href="forms-guidelines/rules-and-regulations/bis-academic-regulations/General%20Examination%20Regulation%20for%20Bachelor%20and%20Master%20programs_EN.pdf"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                View
+                            </a>
+
+                            <a class="document-button"
+                               href="forms-guidelines/rules-and-regulations/bis-academic-regulations/General%20Examination%20Regulation%20for%20Bachelor%20and%20Master%20programs_EN.pdf"
+                               download>
+                                Download
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <div class="document">
+
+                        <div class="document-title">
+                            Specific Examination Regulation
+                            of the BIS Program
+                        </div>
+
+                        <div class="document-actions">
+
+                            <a class="document-button"
+                               href="forms-guidelines/rules-and-regulations/bis-academic-regulations/BIS%20Specific%20Examination%20Regulation_EN.pdf"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                View
+                            </a>
+
+                            <a class="document-button"
+                               href="forms-guidelines/rules-and-regulations/bis-academic-regulations/BIS%20Specific%20Examination%20Regulation_EN.pdf"
+                               download>
+                                Download
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </details>
+
+        </div>
+    </details>
+
+
+    <!-- 4. SCHOLARSHIPS -->
+
+    <details class="section">
+
+        <summary>
+            <span class="section-title">
+                Scholarships
+            </span>
+            <span class="section-subtitle">
+                Scholarship information and refund guidelines
+            </span>
+        </summary>
+
+        <div class="section-content">
+
+            <p>
+                Find Scholarships for Master Programs.
+                <a class="link"
+                   href="https://vgu.edu.vn/en/scholarships-for-master-programs"
+                   target="_blank"
+                   rel="noopener noreferrer">LINK</a>.
+            </p>
+
+            <hr>
+
+            <h3>Scholarship Refund</h3>
+
+            <p>
+                A Vietcombank (VCB) account is required to
+                receive your scholarship refund.
+                Please visit the nearest VCB branch for
+                assistance in opening an account.
+            </p>
+
+        </div>
+    </details>
+
+
+    <!-- 5. TUITION FEE -->
+
+    <details class="section">
+
+        <summary>
+            <span class="section-title">
+                Tuition Fee
+            </span>
+            <span class="section-subtitle">
+                Tuition fees and student status fees
+            </span>
+        </summary>
+
+        <div class="section-content">
+
+            <h3>Tuition Fees</h3>
+
+            <p>
+                Find the applicable tuition fees for
+                Master's programs.
+                <a class="link"
+                   href="https://vgu.edu.vn/en/tuition-fees/for-master-programs"
+                   target="_blank"
+                   rel="noopener noreferrer">LINK</a>.
+            </p>
+
+            <hr>
+
+            <h3>Student Status Fees</h3>
+
+            <ul>
+
+                <li>
+                    Students must start their Master's thesis
+                    during the fifth semester and complete it
+                    before 31 May to avoid paying the student
+                    status fee (20% of the regular tuition fee)
+                    for the fifth semester. These cases are
+                    considered on-time graduation.
+                </li>
+
+                <li>
+                    If students complete their Master's thesis
+                    after 31 May or start their thesis after
+                    the fifth semester, they are required to
+                    pay the student status fee (20% of the
+                    regular tuition fee) for the subsequent
+                    semesters, including the semester in which
+                    the final thesis is written.
+                </li>
+
+                <li>
+                    Students who cannot complete the program
+                    within five semesters are required to pay
+                    the student status fee for the new semester.
+                </li>
+
+            </ul>
+
+            <hr>
+
+            <h3>Important Dates</h3>
+
+            <div class="dates">
+
+                <div class="date-card">
+                    <div class="date-label">
+                        Winter Semester
+                    </div>
+                    <div class="date-value">
+                        30 September
+                    </div>
+                </div>
+
+                <div class="date-card">
+                    <div class="date-label">
+                        Summer Semester
+                    </div>
+                    <div class="date-value">
+                        31 March
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </details>
+
+
+    <!-- 6. VISA APPLICATION -->
+
+    <details class="section">
+
+        <summary>
+            <span class="section-title">
+                Visa Application
+            </span>
+            <span class="section-subtitle">
+                Visa application guidelines and supporting documents
+            </span>
+        </summary>
+
+        <div class="section-content">
+
+            <div class="reference-note">
+                For reference only. Please follow the latest
+                annual guidelines provided by the VGU
+                International Office.
+            </div>
+
+            <div class="document">
+
+                <div class="document-title">
+                    1. General Guideline
+                </div>
+
+                <div class="document-actions">
+
+                    <a class="document-button"
+                       href="forms-guidelines/visa-application/%5BFINAL%5D%20VISA%20APPLICATION%20GUIDELINE%20FOR%20EXCHANGE%20STUDENTS_2026.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View
+                    </a>
+
+                    <a class="document-button"
+                       href="forms-guidelines/visa-application/%5BFINAL%5D%20VISA%20APPLICATION%20GUIDELINE%20FOR%20EXCHANGE%20STUDENTS_2026.pdf"
+                       download>
+                        Download
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="document">
+
+                <div class="document-title">
+                    2. Step-by-Step Visa Application Guidance
+                </div>
+
+                <div class="document-actions">
+
+                    <a class="document-button"
+                       href="forms-guidelines/visa-application/%5BFINAL%5D%20STEP-BY-STEP%20VISA%20APPLICATION%20GUIDANCE%20FOR%20EXCHANGE%20STUDENTS_2026.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View
+                    </a>
+
+                    <a class="document-button"
+                       href="forms-guidelines/visa-application/%5BFINAL%5D%20STEP-BY-STEP%20VISA%20APPLICATION%20GUIDANCE%20FOR%20EXCHANGE%20STUDENTS_2026.pdf"
+                       download>
+                        Download
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </details>
+
+</main>
+
+<footer>
+    BIS Student Portal | Vietnamese-German University
+</footer>
+
+<script>
+    async function copySubject(button) {
+        const subject = "LPC_Student ID_Program-Intake";
+
+        try {
+            await navigator.clipboard.writeText(subject);
+
+            button.textContent = "Copied!";
+
+            setTimeout(function () {
+                button.textContent = "Copy";
+            }, 2000);
+
+        } catch (error) {
+            alert("Please copy the subject line manually: " + subject);
+        }
+    }
+</script>
+
+</body>
+</html>
