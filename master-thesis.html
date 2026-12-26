@@ -1,1 +1,1621 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Thesis | BIS Student Portal</title>
+
+<style>
+:root {
+    --red: #a51c30;
+    --gray: #f3f4f6;
+    --border: #e0e2e5;
+    --text: #333333;
+}
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--gray);
+    color: var(--text);
+    line-height: 1.65;
+}
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 50px;
+}
+.header {
+    margin: 25px 0 30px;
+}
+.logo {
+    max-width: 220px;
+    max-height: 90px;
+    object-fit: contain;
+}
+h1 {
+    color: var(--red);
+    font-size: 34px;
+    margin: 15px 0 5px;
+}
+h2, h3, h4 {
+    color: var(--red);
+}
+h3 {
+    font-size: 20px;
+    margin-top: 25px;
+}
+h4 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+p {
+    margin: 10px 0;
+}
+.subtitle {
+    color: #666;
+    margin-top: 5px;
+}
+a {
+    color: var(--red);
+    overflow-wrap: anywhere;
+}
+.btn {
+    display: inline-block;
+    padding: 9px 17px;
+    background: var(--red);
+    color: white;
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+}
+.btn:hover {
+    opacity: .85;
+}
+.btn-outline {
+    background: white;
+    color: var(--red);
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+.section {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--red);
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    scroll-margin-top: 20px;
+}
+summary {
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding: 20px 50px 20px 22px;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    color: var(--red);
+}
+details[open] > summary::after {
+    content: "−";
+}
+.section-title {
+    display: block;
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--red);
+}
+.section-subtitle {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-top: 3px;
+}
+.content {
+    padding: 5px 24px 26px;
+    border-top: 1px solid var(--border);
+}
+.subsection {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 18px;
+    overflow: hidden;
+    scroll-margin-top: 20px;
+}
+.subsection > summary {
+    background: #f7f8fa;
+    color: var(--red);
+    font-size: 17px;
+    font-weight: bold;
+    padding: 16px 45px 16px 18px;
+}
+.subcontent {
+    padding: 20px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+.grid-two {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+}
+.stat {
+    background: var(--gray);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    padding: 22px 12px;
+}
+.stat-label {
+    color: #666;
+    font-size: 14px;
+}
+.stat-value {
+    color: var(--red);
+    font-weight: bold;
+    font-size: 26px;
+    margin: 8px 0;
+}
+.document {
+    background: #f7f8fa;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    margin: 12px 0;
+    scroll-margin-top: 20px;
+}
+.document strong {
+    display: block;
+}
+.small {
+    font-size: 14px;
+    color: #666;
+}
+.note {
+    background: #fff8ed;
+    border-left: 4px solid #c58a20;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 20px 0;
+}
+.note-title {
+    font-weight: bold;
+    color: #92500e;
+}
+.note ul {
+    margin-bottom: 0;
+}
+.email-box {
+    background: #f7f8fa;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    margin: 15px 0;
+}
+.email-row {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+.email-row:last-child {
+    border-bottom: 0;
+}
+.subject {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+.checklist {
+    list-style: none;
+    padding-left: 0;
+}
+.checklist li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+}
+.checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 3px;
+    color: var(--red);
+    font-weight: bold;
+}
+li {
+    margin-bottom: 7px;
+}
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
+}
+.table-wrap {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+th {
+    background: var(--red);
+    color: white;
+}
+tr:nth-child(even) {
+    background: #f7f8fa;
+}
+.timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+.milestone {
+    flex: 1 1 130px;
+    border-top: 4px solid var(--red);
+    padding: 14px 10px;
+    background: var(--gray);
+    text-align: center;
+    border-radius: 5px;
+}
+.milestone strong {
+    display: block;
+    color: var(--red);
+    margin-bottom: 7px;
+}
+.cover {
+    max-width: 300px;
+    margin: 20px auto;
+    background: #142b50;
+    color: #e3c77e;
+    text-align: center;
+    padding: 30px 20px;
+    border-left: 9px solid #0d203c;
+    border-radius: 3px;
+    box-shadow: 4px 5px 12px #cccccc;
+}
+.cover p {
+    font-size: 12px;
+    margin: 18px 0;
+}
+.cover-title {
+    font-weight: bold;
+    font-size: 17px;
+    margin: 35px 0;
+}
+.center {
+    text-align: center;
+}
+.presentation-flow {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 20px 0;
+}
+.presentation-main {
+    flex: 3;
+    background: var(--red);
+    color: white;
+    padding: 22px;
+    text-align: center;
+    border-radius: 8px;
+}
+.presentation-qa {
+    flex: 2;
+    background: var(--gray);
+    color: var(--red);
+    padding: 22px;
+    text-align: center;
+    border-radius: 8px;
+}
+.flow-value {
+    font-size: 24px;
+    font-weight: bold;
+}
+.regulation {
+    display: block;
+    padding: 15px;
+    background: #f7f8fa;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 10px 0;
+    text-decoration: none;
+}
+.regulation:hover {
+    background: #eeeeee;
+}
+footer {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-top: 35px;
+}
+@media(max-width: 650px) {
+    .container {
+        padding: 18px 12px;
+    }
+    .grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .content {
+        padding: 5px 15px 20px;
+    }
+    .subcontent {
+        padding: 15px;
+    }
+    .section-title {
+        font-size: 18px;
+    }
+    .stat-value {
+        font-size: 21px;
+    }
+    h1 {
+        font-size: 28px;
+    }
+    .presentation-flow {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="btn" href="index.html">← Back to Home</a>
+
+<header class="header">
+    <img class="logo" src="BIS%20logo%20new.jpg" alt="BIS Logo">
+    <h1>Master Thesis</h1>
+    <p class="subtitle">
+        Information and guidelines for BIS students preparing
+        and completing their master's thesis.
+    </p>
+</header>
+
+<!-- 1. THESIS OVERVIEW -->
+
+<details class="section" id="thesis-overview">
+<summary>
+    <span class="section-title">Thesis Overview</span>
+    <span class="section-subtitle">
+        General information about the master's thesis
+    </span>
+</summary>
+
+<div class="content">
+
+<h3>Master Thesis</h3>
+
+<p>
+The Master Thesis is an essential component of the Master
+of Business Information Systems (BIS) program. It enables
+students to demonstrate their ability to independently
+address a research problem using scientific methods under
+academic supervision.
+</p>
+
+<div class="grid">
+
+    <div class="stat">
+        <div class="stat-label">Credits</div>
+        <div class="stat-value">20 ECTS</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Thesis Duration</div>
+        <div class="stat-value">6 months</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Academic Supervisors</div>
+        <div class="stat-value">2 supervisors</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Maximum Attempts</div>
+        <div class="stat-value">2 attempts</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Maximum Extension</div>
+        <div class="stat-value">4 weeks</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Earliest Submission</div>
+        <div class="stat-value">After 4 months</div>
+    </div>
+
+</div>
+
+<hr>
+
+<h3>Master Thesis Seminar (Colloquium)</h3>
+
+<p>
+The Master Thesis Seminar (Colloquium) is a separate
+academic module in which students present and discuss
+their master's thesis research.
+</p>
+
+<div class="grid">
+    <div class="stat">
+        <div class="stat-label">Master Thesis</div>
+        <div class="stat-value">20 ECTS</div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">Thesis Seminar</div>
+        <div class="stat-value">4 ECTS</div>
+    </div>
+    <div class="stat">
+        <div class="stat-label">Total</div>
+        <div class="stat-value">24 ECTS</div>
+    </div>
+</div>
+
+<a class="btn btn-outline"
+   href="#thesis-seminar"
+   onclick="return openSection('thesis-seminar')">
+Master Thesis Seminar (Colloquium) →
+</a>
+
+<hr>
+
+<h3>Overview Guidelines</h3>
+
+<div class="document">
+    <strong>
+        Guidelines for the Preparation of the Master Thesis
+        and the Thesis Seminar (Colloquium)
+    </strong>
+    <div class="actions">
+        <a class="btn"
+           href="master-thesis/thesis-overview/Master%20Thesis%20Guidelines.pdf"
+           target="_blank" rel="noopener">View</a>
+
+        <a class="btn btn-outline"
+           href="master-thesis/thesis-overview/Master%20Thesis%20Guidelines.pdf"
+           download>Download</a>
+    </div>
+</div>
+
+</div>
+</details>
+
+<!-- 2. ELIGIBILITY & REQUIREMENTS -->
+
+<details class="section" id="eligibility-requirements">
+<summary>
+    <span class="section-title">Eligibility &amp; Requirements</span>
+    <span class="section-subtitle">
+        Requirements for starting the master's thesis
+    </span>
+</summary>
+
+<div class="content">
+
+<h3>Academic Requirements</h3>
+
+<ul class="checklist">
+    <li>Successfully complete the modules in the first four semesters.</li>
+    <li>Achieve a minimum of 84 ECTS.</li>
+</ul>
+
+<div class="stat">
+    <div class="stat-label">Minimum Required Credits</div>
+    <div class="stat-value">84 ECTS</div>
+</div>
+
+<hr>
+
+<h3>Thesis Topic &amp; Supervisors</h3>
+
+<p>
+Students must propose a thesis topic approved by
+two supervising lecturers.
+</p>
+
+<div class="document">
+    <h4>Option 1 – Single Degree (VGU Degree)</h4>
+    <p>
+        The Master Thesis must be supervised by two
+        lecturers from VGU.
+    </p>
+</div>
+
+<div class="document">
+    <h4>Option 2 – Double Degree</h4>
+    <p>
+        The Master Thesis must be supervised by lecturers
+        from both VGU and HHN.
+    </p>
+    <hr>
+    <p class="small">
+        <strong>Exception:</strong>
+        Only if a supervisor is unavailable at HHN may
+        both supervisors be from VGU.
+    </p>
+</div>
+
+<a class="btn btn-outline" href="#supervision"
+   onclick="return openSection('supervision')">
+Supervision &amp; List of Lecturers →
+</a>
+
+<hr>
+
+<h3>English Language Requirements</h3>
+
+<p>
+Students must have a valid English proficiency certificate
+meeting one of the following minimum requirements:
+</p>
+
+<div class="grid grid-two">
+    <div class="stat">
+        <strong>Academic IELTS</strong>
+        <div class="stat-label">At least</div>
+        <div class="stat-value">6.0</div>
+    </div>
+
+    <div class="stat">
+        <strong>TOEFL iBT</strong>
+        <div class="stat-label">At least</div>
+        <div class="stat-value">79</div>
+    </div>
+</div>
+
+<p class="small">
+An equivalent valid English proficiency certificate
+is also accepted.
+</p>
+
+</div>
+</details>
+
+<!-- 3. THESIS REGISTRATION -->
+
+<details class="section" id="thesis-registration">
+<summary>
+    <span class="section-title">Thesis Registration</span>
+    <span class="section-subtitle">
+        Registration procedures and required documents
+    </span>
+</summary>
+
+<div class="content">
+
+<h3>Phase 0 – Preparation</h3>
+
+<h4>Orientation and Finding a Thesis Topic</h4>
+
+<ol>
+    <li>Define your own goals and interests.</li>
+    <li>Identify a suitable research topic and methodology.</li>
+    <li>Check whether all thesis eligibility requirements are satisfied.</li>
+    <li>Find a suitable first and second supervisor.</li>
+    <li>Obtain approval of the proposed thesis topic from both supervisors.</li>
+</ol>
+
+<div class="actions">
+    <a class="btn btn-outline"
+       href="#eligibility-requirements"
+       onclick="return openSection('eligibility-requirements')">
+        Eligibility &amp; Requirements →
+    </a>
+
+    <a class="btn btn-outline"
+       href="#supervision"
+       onclick="return openSection('supervision')">
+        List of Supervisors →
+    </a>
+</div>
+
+<div class="document">
+    <strong>Thesis Proposal Template (4a)</strong>
+    <p class="small">
+        Please refer to the template when preparing your thesis proposal.
+    </p>
+    <a class="btn"
+       href="master-thesis/forms-templates/4a_Thesis%20Proposal%20Template.docx"
+       download>↓ Download</a>
+</div>
+
+<hr>
+
+<h3>Phase 1 – Registration</h3>
+
+<h4>Step 1 – Complete the Registration Form</h4>
+
+<p>
+Fill in the Thesis Registration Form (3a) and obtain
+the signatures of both supervisors.
+</p>
+
+<div class="document">
+    <strong>Thesis Registration Form (3a)</strong>
+    <div class="actions">
+        <a class="btn"
+           href="master-thesis/forms-templates/3a_Thesis%20Registration%20Form.docx"
+           download>↓ Download</a>
+    </div>
+</div>
+
+<h4>Step 2 – Prepare the Required Documents</h4>
+
+<ul class="checklist">
+    <li>Completed and signed Thesis Registration Form (3a)</li>
+    <li>Thesis Proposal (4a)</li>
+</ul>
+
+<h4>Step 3 – Submit the Registration Documents</h4>
+
+<p>Send both documents by email using the following instructions:</p>
+
+<div class="email-box">
+
+    <div class="email-row">
+        <strong>To:</strong><br>
+        BIS Program Office<br>
+        <a href="mailto:bis@vgu.edu.vn">bis@vgu.edu.vn</a><br><br>
+
+        Dr. Dinh Hai Dung<br>
+        <a href="mailto:dung.dh@vgu.edu.vn">dung.dh@vgu.edu.vn</a>
+    </div>
+
+    <div class="email-row">
+        <strong>CC:</strong> Both thesis supervisors
+    </div>
+
+    <div class="email-row">
+        <div class="small">Email Subject</div>
+        <p class="subject">Intake-Thesis Registration_[Name]</p>
+        <button class="btn btn-outline"
+                onclick="copyText('Intake-Thesis Registration_[Name]',this)">
+            Copy
+        </button>
+    </div>
+
+    <div class="email-row">
+        <div class="small">Example</div>
+        BIS2025-Thesis Registration_Nguyen Van A
+    </div>
+
+    <div class="email-row">
+        <strong>Attachments</strong>
+        <ul>
+            <li>Signed Thesis Registration Form</li>
+            <li>Thesis Proposal</li>
+        </ul>
+    </div>
+
+</div>
+</div>
+</details>
+
+<!-- 4. SUPERVISION -->
+
+<details class="section" id="supervision">
+<summary>
+    <span class="section-title">Supervision</span>
+    <span class="section-subtitle">
+        Thesis supervisors and academic guidance
+    </span>
+</summary>
+
+<div class="content">
+
+<h3>Supervision Requirements</h3>
+
+<p>
+Students are required to find two suitable supervisors
+and obtain approval of their proposed thesis topic
+from both supervisors.
+</p>
+
+<div class="grid grid-two">
+    <div class="stat">
+        <div class="stat-value">1st Supervisor</div>
+    </div>
+    <div class="stat">
+        <div class="stat-value">2nd Supervisor</div>
+    </div>
+</div>
+
+<a class="btn btn-outline"
+   href="#eligibility-requirements"
+   onclick="return openSection('eligibility-requirements')">
+Eligibility &amp; Requirements →
+</a>
+
+<details class="subsection">
+<summary>List of Lecturers – VGU</summary>
+<div class="subcontent table-wrap">
+
+<table>
+<thead>
+<tr>
+    <th>No.</th>
+    <th>Lecturer's Name</th>
+    <th>Email Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>1</td>
+    <td>Dr. Dinh Hai Dung</td>
+    <td><a href="mailto:dung.dh@vgu.edu.vn">dung.dh@vgu.edu.vn</a></td>
+</tr>
+<tr>
+    <td>2</td>
+    <td>Dr. Tran Duc Khanh</td>
+    <td><a href="mailto:khanh.td@vgu.edu.vn">khanh.td@vgu.edu.vn</a></td>
+</tr>
+<tr>
+    <td>3</td>
+    <td>Dr. Tran Hong Ngoc</td>
+    <td><a href="mailto:ngoc.th@vgu.edu.vn">ngoc.th@vgu.edu.vn</a></td>
+</tr>
+<tr>
+    <td>4</td>
+    <td>Assoc. Prof. Dr. Tran Le Luu</td>
+    <td><a href="mailto:luu.tl@vgu.edu.vn">luu.tl@vgu.edu.vn</a></td>
+</tr>
+<tr>
+    <td>5</td>
+    <td>Dr. Thai Truyen Dai Chan</td>
+    <td><a href="mailto:chan.ttd@vgu.edu.vn">chan.ttd@vgu.edu.vn</a></td>
+</tr>
+<tr>
+    <td>6</td>
+    <td>Dr. Said Zahedani</td>
+    <td><a href="mailto:said.zahedani@vgu.edu.vn">said.zahedani@vgu.edu.vn</a></td>
+</tr>
+<tr>
+    <td>7</td>
+    <td>Dr. Le Lam Son</td>
+    <td><a href="mailto:son.ll@vgu.edu.vn">son.ll@vgu.edu.vn</a></td>
+</tr>
+<tr>
+    <td>8</td>
+    <td>Dr. Dong Quang Huan</td>
+    <td><a href="mailto:huan.dq@vgu.edu.vn">huan.dq@vgu.edu.vn</a></td>
+</tr>
+<tr>
+    <td>9</td>
+    <td>Assoc. Prof. Dr. Pham Quoc Trung</td>
+    <td><a href="mailto:pqtrung@hcmut.edu.vn">pqtrung@hcmut.edu.vn</a></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</details>
+
+<details class="subsection">
+<summary>List of Lecturers – HHN</summary>
+<div class="subcontent table-wrap">
+
+<table>
+<thead>
+<tr>
+    <th>No.</th>
+    <th>Lecturer's Name</th>
+    <th>Email Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>1</td>
+    <td>Prof. Dr. Gerrit Meixner</td>
+    <td><a href="mailto:gerrit.meixner@hs-heilbronn.de">gerrit.meixner@hs-heilbronn.de</a></td>
+</tr>
+<tr>
+    <td>2</td>
+    <td>Prof. Dr. Britta Bergemann</td>
+    <td><a href="mailto:britta.bergemann@hs-heilbronn.de">britta.bergemann@hs-heilbronn.de</a></td>
+</tr>
+<tr>
+    <td>3</td>
+    <td>Prof. Dr. Nicole Ondrusch</td>
+    <td><a href="mailto:nicole.ondrusch@hs-heilbronn.de">nicole.ondrusch@hs-heilbronn.de</a></td>
+</tr>
+<tr>
+    <td>4</td>
+    <td>Prof. Dr. Alexandra Reichenbach</td>
+    <td><a href="mailto:alexandra.reichenbach@hs-heilbronn.de">alexandra.reichenbach@hs-heilbronn.de</a></td>
+</tr>
+<tr>
+    <td>5</td>
+    <td>Prof. Dr. Nicola Marsden</td>
+    <td><a href="mailto:nicola@marsden.de">nicola@marsden.de</a></td>
+</tr>
+<tr>
+    <td>6</td>
+    <td>Prof. Dr. Andreas Heil</td>
+    <td><a href="mailto:andreas.heil@hs-heilbronn.de">andreas.heil@hs-heilbronn.de</a></td>
+</tr>
+<tr>
+    <td>7</td>
+    <td>Prof. Dr. Gerald Permantier</td>
+    <td><a href="mailto:gerald.permantier@hs-heilbronn.de">gerald.permantier@hs-heilbronn.de</a></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</details>
+
+<p class="small">
+<em>
+Note: The list of lecturers is subject to change
+according to the actual situation.
+</em>
+</p>
+
+<hr>
+
+<h3>BIS Teaching Faculty</h3>
+
+<p>
+For more information about the BIS teaching faculty,
+please visit the official VGU website.
+</p>
+
+<a class="btn btn-outline"
+   href="https://vgu.edu.vn/bis-teaching-faculty"
+   target="_blank" rel="noopener">
+BIS Teaching Faculty ↗
+</a>
+
+</div>
+</details>
+
+<!-- 5. TIMELINE & DEADLINES -->
+
+<details class="section" id="timeline-deadlines">
+<summary>
+    <span class="section-title">Timeline &amp; Deadlines</span>
+    <span class="section-subtitle">
+        Important dates and thesis duration
+    </span>
+</summary>
+
+<div class="content">
+
+<h3>Thesis Timeline</h3>
+
+<p>
+The standard implementation period is six months from
+the official registration date of the thesis topic.
+</p>
+
+<div class="timeline">
+
+    <div class="milestone">
+        <strong>Registration Date</strong>
+        Start of thesis implementation
+    </div>
+
+    <div class="milestone">
+        <strong>First 4 Weeks</strong>
+        Topic change period
+    </div>
+
+    <div class="milestone">
+        <strong>After 4 Months</strong>
+        Earliest submission
+    </div>
+
+    <div class="milestone">
+        <strong>6 Months</strong>
+        Submission deadline
+    </div>
+
+    <div class="milestone">
+        <strong>+4 Weeks</strong>
+        Maximum extension (if approved)
+    </div>
+
+</div>
+
+<div class="grid grid-two">
+
+    <div class="stat">
+        <div class="stat-label">Implementation Period</div>
+        <div class="stat-value">6 months</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Earliest Submission</div>
+        <div class="stat-value">After 4 months</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Maximum Extension</div>
+        <div class="stat-value">4 weeks</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Extension Request</div>
+        <div class="stat-value">At least 2 weeks</div>
+        <div class="small">Before the submission deadline</div>
+    </div>
+
+</div>
+
+<hr>
+
+<h3>Phase 2 – Implementation</h3>
+
+<p>During the implementation period, students are expected to:</p>
+
+<ul>
+    <li>Confirm their thesis topic under the supervision of two lecturers.</li>
+    <li>Undertake primary research for their master's thesis.</li>
+    <li>Apply scientific methods to address the research problem.</li>
+    <li>
+        Present their research results in a clearly structured
+        manner that can be understood by experts in the field.
+    </li>
+</ul>
+
+<hr>
+
+<h3>Phase 3 – Extension (Optional)</h3>
+
+<p>
+If an extension is needed, students must complete
+and submit the Thesis Extension Form (3b).
+</p>
+
+<div class="document">
+    <div class="small">Maximum Extension Period</div>
+    <div class="stat-value">4 weeks</div>
+
+    <hr>
+
+    <div class="small">Extension Application Deadline</div>
+    <strong>
+        At least 2 weeks before the thesis submission deadline
+    </strong>
+</div>
+
+<div class="document">
+    <strong>Thesis Extension Form (3b)</strong>
+    <div class="actions">
+        <a class="btn"
+           href="master-thesis/forms-templates/3b_Thesis%20Extension%20Form.docx"
+           download>↓ Download</a>
+    </div>
+</div>
+
+<div class="note">
+    <div class="note-title">
+        ⓘ Note: Thesis Topic Change &amp; Number of Attempts
+    </div>
+
+    <ul>
+        <li>
+            The thesis topic may only be changed once and
+            within the first four weeks of the implementation period.
+        </li>
+        <li>
+            During the second attempt, a topic change is only
+            permitted if this option was not exercised during
+            the first attempt.
+        </li>
+        <li>Students are permitted a maximum of two attempts.</li>
+        <li>A different thesis topic must be selected for the second attempt.</li>
+    </ul>
+</div>
+
+<hr>
+
+<h3>Academic Calendar &amp; Tuition Fees</h3>
+
+<p>
+Students are advised to check the relevant academic
+calendar and tuition fee regulations when planning
+their thesis timeline.
+</p>
+
+<div class="actions">
+    <a class="btn btn-outline" href="calendar.html">
+        Academic Calendar →
+    </a>
+
+    <a class="btn btn-outline"
+       href="https://vgu.edu.vn/en/academic-regulations"
+       target="_blank" rel="noopener">
+        Tuition Fee Regulations ↗
+    </a>
+
+    <a class="btn btn-outline" href="forms.html">
+        Forms &amp; Guidelines →
+    </a>
+</div>
+
+</div>
+</details>
+
+<!-- 6. THESIS SUBMISSION & DEFENSE -->
+
+<details class="section" id="thesis-submission-defense">
+<summary>
+    <span class="section-title">
+        Thesis Submission &amp; Defense
+    </span>
+    <span class="section-subtitle">
+        Submission and defense procedures
+    </span>
+</summary>
+
+<div class="content">
+
+<!-- Formatting -->
+
+<details class="subsection" id="thesis-formatting">
+<summary>Thesis Formatting Requirements</summary>
+
+<div class="subcontent">
+
+<h4>Cover Page of the Master's Thesis</h4>
+
+<p>
+The title page should generally include the following information:
+</p>
+
+<ul class="checklist">
+    <li>Logos of VGU and HHN</li>
+    <li>Thesis title</li>
+    <li>Author's name and VGU student ID number</li>
+    <li>Field of study</li>
+    <li>Names of supervisors</li>
+    <li>Submission date</li>
+</ul>
+
+<div class="cover">
+    <strong>VGU &nbsp;&nbsp;&nbsp;&nbsp; HHN</strong>
+    <p>MASTER THESIS</p>
+
+    <div class="cover-title">[THESIS TITLE]</div>
+
+    <p>Author: [Student Name]</p>
+    <p>Student ID: [VGU Student ID]</p>
+    <p>Master of Business Information Systems</p>
+    <p>1st Supervisor: [Name]</p>
+    <p>2nd Supervisor: [Name]</p>
+    <p>Submission Date: [Date]</p>
+</div>
+
+<p class="small center">
+    Illustrative example of a thesis cover
+</p>
+
+<hr>
+
+<h4>Thesis Formatting – Reference Materials</h4>
+
+<div class="document">
+    <strong>Master Thesis Style Guide</strong>
+    <p class="small">Microsoft Word · DOC</p>
+    <a class="btn"
+       href="master-thesis/forms-templates/Master%20thesis_Style%20guide%20(students).doc"
+       download>↓ Download</a>
+</div>
+
+<div class="document">
+    <strong>Master Thesis Template</strong>
+    <p class="small">Microsoft Word · DOCX</p>
+    <a class="btn"
+       href="master-thesis/forms-templates/Master%20thesis_Template%20(students).docx"
+       download>↓ Download</a>
+</div>
+
+<div class="note">
+    <div class="note-title">ⓘ Note</div>
+    <p>
+        These documents are provided for reference only.
+        Students may follow the formatting guidelines and
+        instructions provided by their thesis supervisors.
+    </p>
+</div>
+
+</div>
+</details>
+
+<!-- Plagiarism -->
+
+<details class="subsection" id="plagiarism-check">
+<summary>Plagiarism Check</summary>
+
+<div class="subcontent">
+
+<p>
+Students must conduct a plagiarism self-check before
+submitting their final master's thesis.
+</p>
+
+<div class="stat">
+    <div class="stat-label">Plagiarism Self-check Threshold</div>
+    <div class="stat-value">≤ 10%</div>
+    <div class="small">Maximum permitted percentage</div>
+</div>
+
+<div class="actions">
+    <a class="btn btn-outline"
+       href="https://vgu.edu.vn/documents/10180/0/Polycy+of+anti-plagiarism/66c5e7e5-e438-41dd-a6a1-ce33509d776f"
+       target="_blank" rel="noopener">
+        VGU Policy of Anti-plagiarism ↗
+    </a>
+</div>
+
+</div>
+</details>
+
+<!-- Submission -->
+
+<details class="subsection" id="thesis-submission">
+<summary>Phase 4 – Thesis Submission</summary>
+
+<div class="subcontent">
+
+<h4>Step 1 – Electronic Submission</h4>
+
+<p>
+Submit the final version of the master's thesis to both
+supervisors by email before the submission deadline.
+</p>
+
+<div class="email-box">
+
+    <div class="email-row">
+        <strong>To:</strong> Both thesis supervisors
+    </div>
+
+    <div class="email-row">
+        <strong>CC:</strong><br>
+        BIS Program Office<br>
+        <a href="mailto:bis@vgu.edu.vn">bis@vgu.edu.vn</a>
+        <br><br>
+
+        Dr. Dinh Hai Dung<br>
+        <a href="mailto:dung.dh@vgu.edu.vn">dung.dh@vgu.edu.vn</a>
+    </div>
+
+    <div class="email-row">
+        <div class="small">Email Subject</div>
+        <p class="subject">Intake-Thesis Submission_[Name]</p>
+
+        <button class="btn btn-outline"
+                onclick="copyText('Intake-Thesis Submission_[Name]',this)">
+            Copy
+        </button>
+    </div>
+
+    <div class="email-row">
+        <div class="small">Example</div>
+        BIS2025-Thesis Submission_Nguyen Van A
+    </div>
+
+    <div class="email-row">
+        <strong>Attachment</strong>
+        <p>Final Master Thesis</p>
+    </div>
+
+</div>
+
+<div class="note">
+    <div class="note-title">⚠ Important Note</div>
+    <p>
+        Late submission or failure to submit the master's
+        thesis will result in a grade of
+        <strong>5.0 (Not sufficient).</strong>
+    </p>
+</div>
+
+<hr>
+
+<h4>Step 2 – Physical Submission</h4>
+
+<p>Submit the following items to the BIS Program Office:</p>
+
+<div class="grid grid-two">
+
+    <div class="stat">
+        <div style="font-size:30px">📚</div>
+        <div class="stat-value">03</div>
+        <strong>Hard-bound copies</strong>
+        <div class="small">Final Master Thesis</div>
+    </div>
+
+    <div class="stat">
+        <div style="font-size:30px">💿</div>
+        <div class="stat-value">01</div>
+        <strong>CD/DVD or USB</strong>
+        <div class="small">Electronic version</div>
+    </div>
+
+</div>
+
+<div class="document">
+    <div class="small">Physical Submission Deadline</div>
+    <div class="stat-value">Within 1 month</div>
+    <p>From the date of electronic submission (soft copy).</p>
+</div>
+
+</div>
+</details>
+
+<!-- Grading -->
+
+<details class="subsection" id="thesis-grading">
+<summary>Thesis Grading</summary>
+
+<div class="subcontent">
+
+<p>
+The BIS Program Office will contact the supervising
+lecturers for thesis grading only after the student
+has submitted all required documents.
+</p>
+
+<div class="stat">
+    <div class="stat-label">Expected Grading Timeline</div>
+    <div class="stat-value">Approximately 8 weeks</div>
+    <p>From the date of electronic submission (soft copy).</p>
+</div>
+
+<h4>Submission &amp; Grading Timeline</h4>
+
+<div class="timeline">
+
+    <div class="milestone">
+        <strong>Day 0</strong>
+        Electronic Submission
+    </div>
+
+    <div class="milestone">
+        <strong>Within 1 month</strong>
+        Physical Submission
+    </div>
+
+    <div class="milestone">
+        <strong>Approx. 8 weeks</strong>
+        Thesis Grading (Expected)
+    </div>
+
+</div>
+
+<p class="small">
+Both timelines are calculated from the date
+of electronic submission (soft copy).
+</p>
+
+</div>
+</details>
+
+<!-- Thesis Seminar -->
+
+<details class="subsection" id="thesis-seminar">
+<summary>Master Thesis Seminar (Colloquium)</summary>
+
+<div class="subcontent">
+
+<div class="grid grid-two">
+
+    <div class="stat">
+        <div class="stat-label">Credits</div>
+        <div class="stat-value">4 ECTS</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Registration Calls</div>
+        <div class="stat-value">Twice per semester</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Presentation Duration</div>
+        <div class="stat-value">20 minutes</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">Discussion</div>
+        <div class="stat-value">Q&amp;A Session</div>
+    </div>
+
+</div>
+
+<h4>Purpose of the Master Thesis Seminar</h4>
+
+<ul>
+    <li>Present the research approach, findings and results of the master's thesis.</li>
+    <li>Defend the research work and methods.</li>
+    <li>Explain, reflect on and defend the decisions made during the research.</li>
+</ul>
+
+<hr>
+
+<h4>Registration</h4>
+
+<p>
+Students may participate in the Master Thesis Seminar
+during or after the completion of their master's thesis.
+</p>
+
+<p>
+The BIS Program will announce the call for thesis
+seminar registration twice per semester.
+</p>
+
+<hr>
+
+<h4>Presentation &amp; Defense</h4>
+
+<div class="presentation-flow">
+
+    <div class="presentation-main">
+        Presentation
+        <div class="flow-value">20 min</div>
+    </div>
+
+    <span style="color:#a51c30;font-size:24px">→</span>
+
+    <div class="presentation-qa">
+        Discussion
+        <div class="flow-value">Q&amp;A</div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4>Evaluation Criteria</h4>
+
+<ol>
+    <li>Interest of the research topic</li>
+    <li>Clarity and comprehensibility</li>
+    <li>Complexity of the research problem</li>
+    <li>Structure of the presentation</li>
+    <li>Mastery of the topic</li>
+    <li>Design of presentation slides</li>
+    <li>Adherence to the presentation time</li>
+    <li>Appearance and presentation style</li>
+</ol>
+
+</div>
+</details>
+
+</div>
+</details>
+
+<!-- 7. FORMS & TEMPLATES -->
+
+<details class="section" id="forms-templates">
+<summary>
+    <span class="section-title">Forms &amp; Templates</span>
+    <span class="section-subtitle">
+        Thesis-related forms, templates and guidelines
+    </span>
+</summary>
+
+<div class="content">
+
+<h3>Guidelines</h3>
+
+<div class="document">
+    <strong>
+        Guidelines for the Preparation of the Master Thesis
+        and the Thesis Seminar (Colloquium)
+    </strong>
+
+    <div class="actions">
+
+        <a class="btn"
+           href="master-thesis/thesis-overview/Master%20Thesis%20Guidelines.pdf"
+           target="_blank" rel="noopener">View</a>
+
+        <a class="btn btn-outline"
+           href="master-thesis/thesis-overview/Master%20Thesis%20Guidelines.pdf"
+           download>Download</a>
+
+    </div>
+</div>
+
+<hr>
+
+<h3>Forms &amp; Templates</h3>
+
+<div class="document">
+    <strong>Thesis Registration Form (3a)</strong>
+    <p class="small">Required for thesis registration.</p>
+    <a class="btn"
+       href="master-thesis/forms-templates/3a_Thesis%20Registration%20Form.docx"
+       download>↓ Download</a>
+</div>
+
+<div class="document">
+    <strong>Thesis Extension Form (3b)</strong>
+    <p class="small">Required when applying for a thesis extension.</p>
+    <a class="btn"
+       href="master-thesis/forms-templates/3b_Thesis%20Extension%20Form.docx"
+       download>↓ Download</a>
+</div>
+
+<div class="document">
+    <strong>Thesis Proposal Template (4a)</strong>
+    <p class="small">For preparing the master's thesis proposal.</p>
+    <a class="btn"
+       href="master-thesis/forms-templates/4a_Thesis%20Proposal%20Template.docx"
+       download>↓ Download</a>
+</div>
+
+<hr>
+
+<h3>Reference Materials</h3>
+
+<div class="document">
+    <strong>Master Thesis Style Guide</strong>
+    <p class="small">Microsoft Word · DOC</p>
+    <a class="btn"
+       href="master-thesis/forms-templates/Master%20thesis_Style%20guide%20(students).doc"
+       download>↓ Download</a>
+</div>
+
+<div class="document">
+    <strong>Master Thesis Template</strong>
+    <p class="small">Microsoft Word · DOCX</p>
+    <a class="btn"
+       href="master-thesis/forms-templates/Master%20thesis_Template%20(students).docx"
+       download>↓ Download</a>
+</div>
+
+<div class="note">
+    <div class="note-title">ⓘ Note</div>
+    <p>
+        These documents are provided for reference only.
+        Students may follow the formatting guidelines and
+        instructions provided by their thesis supervisors.
+    </p>
+</div>
+
+<hr>
+
+<h3>Relevant Regulations</h3>
+
+<p>
+Students are advised to review the relevant academic
+regulations and policies when preparing and completing
+their master's thesis.
+</p>
+
+<a class="regulation"
+   href="https://vgu.edu.vn/en/academic-regulations"
+   target="_blank" rel="noopener">
+    VGU Tuition Regulation ↗
+</a>
+
+<a class="regulation"
+   href="master-thesis/../forms-guidelines/rules-and-regulations/bis-academic-regulations/General%20Examination%20Regulation%20for%20Bachelor%20and%20Master%20programs_EN.pdf"
+   target="_blank" rel="noopener">
+    General Examination Regulation of VGU ↗
+</a>
+
+<a class="regulation"
+   href="forms-guidelines/rules-and-regulations/bis-academic-regulations/BIS%20Specific%20Examination%20Regulation_EN.pdf"
+   target="_blank" rel="noopener">
+    Specific Examination Regulation of the BIS Program ↗
+</a>
+
+<a class="regulation" href="curriculum.html">
+    BIS Module Description and Module Handbook →
+</a>
+
+<a class="regulation"
+   href="https://vgu.edu.vn/documents/10180/0/Polycy+of+anti-plagiarism/66c5e7e5-e438-41dd-a6a1-ce33509d776f"
+   target="_blank" rel="noopener">
+    VGU Policy of Anti-plagiarism ↗
+</a>
+
+<a class="regulation"
+   href="https://vgu.edu.vn/vi/academic-calendar-of-vgu"
+   target="_blank" rel="noopener">
+    VGU Academic Calendar ↗
+</a>
+
+</div>
+</details>
+
+<footer>
+    <p>Master of Business Information Systems (BIS)</p>
+    <p>Vietnamese-German University</p>
+    <p>
+        Contact:
+        <a href="mailto:bis@vgu.edu.vn">bis@vgu.edu.vn</a>
+    </p>
+</footer>
+
+</div>
+
+<script>
+
+function openSection(id) {
+    const target = document.getElementById(id);
+
+    if (!target) return false;
+
+    let element = target;
+
+    while (element) {
+        if (element.tagName === "DETAILS") {
+            element.open = true;
+        }
+        element = element.parentElement;
+    }
+
+    history.replaceState(null, "", "#" + id);
+
+    requestAnimationFrame(function () {
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+
+    return false;
+}
+
+async function copyText(text, button) {
+    try {
+        await navigator.clipboard.writeText(text);
+        const original = button.textContent;
+        button.textContent = "Copied!";
+
+        setTimeout(function () {
+            button.textContent = original;
+        }, 1500);
+
+    } catch (error) {
+        window.prompt("Copy the email subject:", text);
+    }
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+    if (window.location.hash) {
+        openSection(window.location.hash.substring(1));
+    }
+});
+
+</script>
+
+</body>
+</html>
