@@ -332,6 +332,173 @@ footer {
         font-size: 25px;
     }
 }
+    
+/* PARTNER UNIVERSITIES - FEATURED SECTION */
+
+.partner-feature {
+    background: #ffffff;
+    border: 1px solid #a51c30;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.partner-header {
+    background: #a51c30;
+    color: #ffffff;
+    padding: 26px 30px;
+}
+
+.partner-header h2 {
+    color: #ffffff;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.partner-header p {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0;
+}
+
+.partner-content {
+    padding: 28px 30px;
+}
+
+.partner-content h3 {
+    color: #a51c30;
+    margin-top: 0;
+}
+
+.partner-name {
+    color: #a51c30;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.partner-location {
+    color: #666666;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.partner-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.partner-gallery figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.partner-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.partner-gallery figcaption {
+    color: #666666;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.partner-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.partner-stat {
+    background: #f5f5f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 22px 12px;
+    text-align: center;
+}
+
+.partner-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.partner-value {
+    color: #a51c30;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.partner-label {
+    color: #555555;
+    font-size: 15px;
+}
+
+.partner-resources {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 24px;
+    margin-top: 28px;
+}
+
+.exchange-procedures-heading {
+    margin: 32px 0 20px;
+}
+
+.exchange-procedures-heading h2 {
+    color: #333333;
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.exchange-procedures-heading p {
+    color: #666666;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+
+    .partner-header,
+    .partner-content {
+        padding: 20px;
+    }
+
+    .partner-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .partner-stats {
+        gap: 10px;
+    }
+
+    .partner-value {
+        font-size: 19px;
+    }
+
+    .partner-label {
+        font-size: 13px;
+    }
+
+    .partner-name {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .partner-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
 </style>
 </head>
 
