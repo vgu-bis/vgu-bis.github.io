@@ -1,1 +1,1056 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Exchange | BIS Student Portal</title>
+
+<style>
+:root {
+    --red: #a51c30;
+    --background: #f3f4f6;
+    --border: #e0e3e7;
+    --text: #333333;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.65;
+}
+header {
+    background: white;
+    border-bottom: 4px solid var(--red);
+    padding: 20px;
+}
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.logo {
+    width: 150px;
+    max-height: 95px;
+    object-fit: contain;
+}
+header h1 {
+    color: var(--red);
+    font-size: 27px;
+    margin: 0;
+}
+header p {
+    color: #666;
+    margin: 3px 0;
+    font-size: 14px;
+}
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+.back {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+.page-intro {
+    margin-bottom: 25px;
+}
+.page-intro h2 {
+    color: var(--red);
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+.page-intro p {
+    color: #666;
+    margin-top: 0;
+}
+.section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+summary {
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 45px !important;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: var(--red);
+}
+details[open] > summary::after {
+    content: "−";
+}
+.section > summary {
+    padding: 20px 24px;
+    color: var(--red);
+    font-size: 20px;
+    font-weight: bold;
+}
+.section > summary:hover {
+    background: #faf5f6;
+}
+.subtitle {
+    display: block;
+    font-size: 13px;
+    font-weight: normal;
+    color: #666;
+    margin-top: 4px;
+}
+.content {
+    padding: 5px 24px 24px;
+    border-top: 1px solid var(--border);
+}
+h3, h4 {
+    color: var(--red);
+}
+h3 {
+    font-size: 19px;
+}
+h4 {
+    margin-bottom: 8px;
+}
+a {
+    color: var(--red);
+    overflow-wrap: anywhere;
+}
+.btn {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    border: 1px solid var(--red);
+    font-size: 13px;
+    cursor: pointer;
+    margin: 4px 5px 4px 0;
+    font-family: inherit;
+}
+.btn-outline {
+    background: white;
+    color: var(--red);
+}
+.btn:hover {
+    opacity: 0.85;
+}
+.btn-disabled {
+    background: #ddd;
+    border-color: #ddd;
+    color: #777;
+    cursor: not-allowed;
+}
+.document, .info-box {
+    background: #f7f8fa;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 16px;
+    margin: 12px 0;
+}
+.document strong {
+    display: block;
+    margin-bottom: 8px;
+}
+.note {
+    background: #fff7f8;
+    border-left: 4px solid var(--red);
+    padding: 12px 15px;
+    font-size: 14px;
+    margin: 15px 0;
+}
+.coming-soon {
+    color: #888;
+    font-style: italic;
+    font-size: 14px;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 15px 0;
+}
+.card {
+    border: 1px solid var(--border);
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+}
+.card strong {
+    color: var(--red);
+    font-size: 21px;
+    display: block;
+    margin: 5px 0;
+}
+.card p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+.table-wrap {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    font-size: 14px;
+}
+th {
+    background: var(--red);
+    color: white;
+}
+tr:nth-child(even) {
+    background: #f8f9fa;
+}
+.subsection {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-top: 14px;
+    overflow: hidden;
+}
+.subsection > summary {
+    padding: 15px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--red);
+    background: #f8f9fa;
+}
+.subcontent {
+    padding: 5px 18px 18px;
+}
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+.step:last-child {
+    border-bottom: none;
+}
+.step-number {
+    background: var(--red);
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.step-content {
+    flex: 1;
+    min-width: 0;
+}
+.step-content h4 {
+    margin: 2px 0 8px;
+}
+.step-content p {
+    margin: 5px 0;
+}
+.contact-group {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    margin: 15px 0;
+}
+.contact-group h3 {
+    margin-top: 0;
+}
+.contact-person {
+    border-top: 1px solid var(--border);
+    padding: 14px 0;
+}
+.contact-person p {
+    margin: 3px 0;
+}
+.role {
+    color: #666;
+    font-size: 14px;
+}
+footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 22px;
+    margin-top: 35px;
+    color: #666;
+    font-size: 13px;
+}
+@media (max-width: 600px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    header h1 {
+        font-size: 22px;
+    }
+    .logo {
+        width: 120px;
+    }
+    .container {
+        padding: 0 12px;
+    }
+    .section > summary {
+        font-size: 17px;
+        padding: 16px;
+    }
+    .content {
+        padding: 5px 15px 18px;
+    }
+    .page-intro h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <img class="logo" src="BIS%20logo%20new.jpg" alt="BIS Logo">
+        <div>
+            <h1>BIS Student Portal</h1>
+            <p>Master of Business Information Systems</p>
+            <p>Vietnamese-German University</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+<a class="back" href="index.html">← Back to Home</a>
+
+<div class="page-intro">
+    <h2>International Exchange</h2>
+    <p>Information and guidance for BIS students participating in international exchange programs.</p>
+</div>
+
+<!-- 1. PARTNER UNIVERSITIES -->
+
+<details class="section">
+    <summary>
+        Partner Universities
+        <span class="subtitle">Exchange partner and available courses</span>
+    </summary>
+
+    <div class="content">
+        <h3>Heilbronn University (HHN)</h3>
+        <p>Heilbronn, Germany</p>
+
+        <p>Heilbronn University is the international exchange partner of the Master of Business Information Systems (BIS) program at Vietnamese-German University (VGU).</p>
+
+        <a class="btn btn-outline"
+           href="https://www.hs-heilbronn.de/en"
+           target="_blank" rel="noopener noreferrer">
+           Official Website
+        </a>
+
+        <h3>Exchange Duration &amp; Semester Options</h3>
+
+        <p>BIS students may participate in a one-semester exchange at HHN in either Semester 3, 4, or 5.</p>
+
+        <div class="cards">
+            <div class="card"><strong>Semester 3</strong></div>
+            <div class="card"><strong>Semester 4</strong></div>
+            <div class="card"><strong>Semester 5</strong></div>
+        </div>
+
+        <h3>Useful Documents</h3>
+
+        <div class="document">
+            <strong>HHN Fact Sheet</strong>
+            <span class="coming-soon">Coming soon.</span>
+        </div>
+
+        <div class="document">
+            <strong>Available Courses / Modules at HHN</strong>
+
+            <a class="btn"
+               href="international-exchange/partner-universities/HHN_Available%20Courses.pdf"
+               target="_blank" rel="noopener noreferrer">
+               View
+            </a>
+
+            <a class="btn btn-outline"
+               href="international-exchange/partner-universities/HHN_Available%20Courses.pdf"
+               download>
+               Download
+            </a>
+        </div>
+
+        <div class="note">
+            <strong>Note:</strong> The course sequence may vary slightly from year to year. Students will be informed of any changes in advance.
+        </div>
+    </div>
+</details>
+
+<!-- 2. ELIGIBILITY AND REQUIREMENTS -->
+
+<details class="section">
+    <summary>
+        Eligibility &amp; Requirements
+        <span class="subtitle">Academic and English language requirements</span>
+    </summary>
+
+    <div class="content">
+        <h3>Academic Requirements</h3>
+
+        <ul>
+            <li>Successful enrollment in the BIS program at Vietnamese-German University (VGU).</li>
+            <li>Completion of the first two semesters of the BIS program at VGU in Vietnam prior to the exchange semester at HHN.</li>
+        </ul>
+
+        <h3>English Language Requirements</h3>
+
+        <p>Students must provide one of the following English proficiency certificates before enrolling at HHN.</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>English Language Certificate</th>
+                        <th>Required Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TOEFL Paper-based (PBT)</td>
+                        <td>550</td>
+                    </tr>
+                    <tr>
+                        <td>TOEFL Computer-based (CBT)</td>
+                        <td>213</td>
+                    </tr>
+                    <tr>
+                        <td>TOEFL Internet-based (iBT)</td>
+                        <td>79</td>
+                    </tr>
+                    <tr>
+                        <td>Academic IELTS</td>
+                        <td>6.0</td>
+                    </tr>
+                    <tr>
+                        <td>Cambridge Certificate (CAE)</td>
+                        <td>Grade C</td>
+                    </tr>
+                    <tr>
+                        <td>AACSB English B2 Ability Test</td>
+                        <td>Approved</td>
+                    </tr>
+                    <tr>
+                        <td>Oxford Test of English</td>
+                        <td>120 points and B2 in all modules</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note">
+            <strong>TOEFL Institution Code:</strong> 2751 (Heilbronn University)
+        </div>
+    </div>
+</details>
+
+<!-- 3. APPLICATION PROCESS -->
+
+<details class="section">
+    <summary>
+        Application Process
+        <span class="subtitle">Step-by-step exchange application procedure</span>
+    </summary>
+
+    <div class="content">
+
+        <p>Follow the steps below to apply for an exchange semester at Heilbronn University (HHN).</p>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>Official Call for Registration</h4>
+                <p>VGU sends out the official call for registration for an exchange semester at HHN to BIS students.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>Internal Registration at VGU</h4>
+                <p>Students register for the intended exchange semester according to the instructions and deadline specified in the official call for registration.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>Nomination by VGU</h4>
+                <p>VGU submits the list of nominated BIS students to its partner university, HHN.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h4>Exchange Semester Confirmation from HHN</h4>
+
+                <p>Students receive an email from HHN confirming their exchange semester, together with further application instructions.</p>
+
+                <h4>Expected Confirmation Timeline</h4>
+
+                <div class="cards">
+                    <div class="card">
+                        <strong>Early May</strong>
+                        <p>Expected confirmation period</p>
+                    </div>
+
+                    <div class="card">
+                        <strong>Early December</strong>
+                        <p>Expected confirmation period</p>
+                    </div>
+                </div>
+
+                <div class="note">
+                    The confirmation timeline is approximate and may vary depending on the number of incoming exchange students. HHN may require additional processing time during periods of high application volume.
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <h4>Online Application at HHN</h4>
+                <p>Students complete the online application through the HHN application system according to the instructions provided by HHN.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+                <h4>Official Letter from HHN</h4>
+                <p>Students receive the official Admission / Invitation / Confirmation Letter from HHN to prepare the required documents for their visa application.</p>
+            </div>
+        </div>
+    </div>
+</details>
+
+<!-- 4. TIMELINE AND DEADLINES -->
+
+<details class="section">
+    <summary>
+        Timeline &amp; Deadlines
+        <span class="subtitle">Important nomination deadlines</span>
+    </summary>
+
+    <div class="content">
+
+        <h3>Nomination Deadlines</h3>
+
+        <div class="cards">
+            <div class="card">
+                <p>Winter Semester</p>
+                <strong>29 April</strong>
+                <p>Nomination for the following Winter Semester</p>
+            </div>
+
+            <div class="card">
+                <p>Summer Semester</p>
+                <strong>15 November</strong>
+                <p>Nomination for the following Summer Semester</p>
+            </div>
+        </div>
+
+        <div class="note">
+            The official call for registration will be sent out by VGU prior to the respective nomination deadline.
+        </div>
+
+    </div>
+</details>
+
+<!-- 5. PRE-DEPARTURE GUIDANCE -->
+
+<details class="section">
+    <summary>
+        Pre-departure Guidance
+        <span class="subtitle">Essential preparation before studying in Germany</span>
+    </summary>
+
+    <div class="content">
+
+        <p>Essential information to help BIS students prepare for their exchange semester in Germany.</p>
+
+        <!-- 5.1 VISA -->
+
+        <details class="subsection">
+            <summary>Visa Application</summary>
+
+            <div class="subcontent">
+
+                <p>Both VGU and HHN will support students by providing the appropriate documents required for their visa applications.</p>
+
+                <p>Students can find visa requirements and application guidelines on the following websites:</p>
+
+                <div class="document">
+                    <strong>German Missions in Vietnam</strong>
+                    <a class="btn btn-outline"
+                       href="https://vietnam.diplo.de/vn-vi"
+                       target="_blank" rel="noopener noreferrer">
+                       Official Website
+                    </a>
+                </div>
+
+                <div class="document">
+                    <strong>VFS Global</strong>
+                    <a class="btn btn-outline"
+                       href="https://www.vfsglobal.com/"
+                       target="_blank" rel="noopener noreferrer">
+                       Official Website
+                    </a>
+                </div>
+
+                <p>The VGU International Office (Outgoing Team) will provide detailed visa application instructions at the appropriate time.</p>
+
+                <p>Students may also refer to the visa application guidelines available in the Forms &amp; Guidelines section of the BIS Student Portal.</p>
+
+                <a class="btn" href="forms.html">
+                    Forms &amp; Guidelines →
+                </a>
+
+                <div class="note">
+                    Please follow the latest visa application instructions provided by the VGU International Office.
+                </div>
+
+            </div>
+        </details>
+
+        <!-- 5.2 ACCOMMODATION -->
+
+        <details class="subsection">
+            <summary>Accommodation</summary>
+
+            <div class="subcontent">
+
+                <p>Accommodation costs vary depending on students' lifestyles and accommodation preferences, such as shared flats or private apartments.</p>
+
+                <div class="card">
+                    <p>Estimated Monthly Living Expenses</p>
+                    <strong>€700 – €1,000</strong>
+                    <p>Per month, including accommodation</p>
+                </div>
+
+                <p>Heilbronn University (HHN) will provide more detailed information about student dormitories at a later stage.</p>
+
+                <a class="btn btn-outline"
+                   href="https://www.hs-heilbronn.de/accommodation"
+                   target="_blank" rel="noopener noreferrer">
+                   Accommodation Information
+                </a>
+
+                <div class="note">
+                    Actual living expenses may vary depending on individual circumstances and accommodation choices.
+                </div>
+
+            </div>
+        </details>
+
+        <!-- 5.3 HEALTH INSURANCE -->
+
+        <details class="subsection">
+            <summary>Health Insurance</summary>
+
+            <div class="subcontent">
+
+                <p>All exchange students are required to have adequate health insurance coverage throughout their stay in Germany.</p>
+
+                <h4>Health Insurance Requirements</h4>
+
+                <ul>
+                    <li>Students must provide proof of adequate health insurance coverage for the entire exchange period in accordance with HHN's enrollment regulations.</li>
+                    <li>Health insurance coverage must be accepted by German universities.</li>
+                </ul>
+
+                <h4>Before Departure</h4>
+
+                <p>Students should check with their current health insurance provider whether their insurance covers study purposes in Germany. If not, students must obtain appropriate health insurance coverage accepted by German universities.</p>
+
+                <h4>Student Health Insurance in Germany</h4>
+
+                <p>Alternatively, students may apply for student health insurance upon arrival in Germany.</p>
+
+                <h4>Additional Information</h4>
+
+                <p>Heilbronn University (HHN) will provide further information on the required health insurance policies.</p>
+
+                <p>Students are responsible for arranging and covering their own health insurance expenses.</p>
+
+            </div>
+        </details>
+
+        <!-- 5.4 FINANCIAL PREPARATION -->
+
+        <details class="subsection">
+            <summary>Financial Preparation</summary>
+
+            <div class="subcontent">
+
+                <p>During the exchange semester, BIS students are required to pay the following fees to their home and host universities.</p>
+
+                <div class="cards">
+
+                    <div class="card">
+                        <p>VGU – Home University</p>
+                        <strong>Regular Tuition Fee</strong>
+                        <p>The tuition fee per semester is paid to VGU.</p>
+                    </div>
+
+                    <div class="card">
+                        <p>HHN – Host University</p>
+                        <strong>Approximately €154</strong>
+                        <p>Administrative fee per semester payable to HHN.</p>
+                    </div>
+
+                </div>
+
+                <div class="note">
+                    <strong>Note:</strong> The administrative fee indicated above is approximate and subject to change. The exact amount will be communicated by HHN.
+                </div>
+
+            </div>
+        </details>
+
+        <!-- 5.5 TRAVEL AND ARRIVAL -->
+
+        <details class="subsection">
+            <summary>Travel &amp; Arrival</summary>
+            <div class="subcontent">
+                <p class="coming-soon">Coming soon.</p>
+            </div>
+        </details>
+
+        <!-- 5.6 CHECKLIST -->
+
+        <details class="subsection">
+            <summary>Pre-departure Checklist</summary>
+            <div class="subcontent">
+                <p class="coming-soon">Coming soon.</p>
+            </div>
+        </details>
+
+    </div>
+</details>
+
+<!-- 6. DURING AND AFTER EXCHANGE -->
+
+<details class="section">
+    <summary>
+        During &amp; After Exchange
+        <span class="subtitle">Academic matters and exchange-related procedures</span>
+    </summary>
+
+    <div class="content">
+
+        <!-- 6.1 ACADEMIC MATTERS -->
+
+        <details class="subsection">
+            <summary>Academic Matters</summary>
+
+            <div class="subcontent">
+
+                <h4>Course Registration</h4>
+
+                <p>When registering for courses during the exchange semester at HHN, students should consult the Course Equivalency Table available in the Curriculum &amp; Orientation section of the BIS Student Portal.</p>
+
+                <div class="document">
+                    <strong>Course Equivalency Table</strong>
+
+                    <a class="btn btn-outline" href="curriculum.html">
+                        Curriculum &amp; Orientation →
+                    </a>
+
+                    <p class="coming-soon">The Course Equivalency Table will be added to the Curriculum &amp; Orientation section.</p>
+                </div>
+
+            </div>
+        </details>
+
+        <!-- 6.2 LEARNING AGREEMENT -->
+
+        <details class="subsection">
+            <summary>Learning Agreement</summary>
+
+            <div class="subcontent">
+
+                <p>After completing course registration at HHN, students are required to submit their completed Learning Agreement, listing the courses registered at HHN, to VGU for record-keeping purposes.</p>
+
+            </div>
+        </details>
+
+        <!-- 6.3 TRANSCRIPT -->
+
+        <details class="subsection">
+            <summary>Transcript of Records Submission</summary>
+
+            <div class="subcontent">
+
+                <p>Upon completion of the exchange semester at HHN, students are required to submit their Transcript of Records (ToR) to VGU via the designated Google Form.</p>
+
+                <div class="document">
+                    <strong>Transcript of Records Submission Form</strong>
+
+                    <button class="btn btn-disabled" disabled>
+                        Submit Transcript of Records
+                    </button>
+
+                    <p class="coming-soon">Submission link coming soon.</p>
+                </div>
+
+            </div>
+        </details>
+
+        <!-- 6.4 SEMESTER EXTENSION -->
+
+        <details class="subsection">
+            <summary>Semester Extension Request</summary>
+
+            <div class="subcontent">
+
+                <p>Students who wish to extend their exchange period at HHN must follow the procedure below.</p>
+
+                <div class="step">
+                    <div class="step-number">1</div>
+
+                    <div class="step-content">
+
+                        <h4>Submit an Extension Request</h4>
+
+                        <p>Students send a semester extension request by email to the representatives of both universities, with the BIS Program in CC.</p>
+
+                        <div class="info-box">
+
+                            <strong>To:</strong>
+
+                            <p><strong>Prof. Gerrit Meixner – HHN</strong><br>
+                            <a href="mailto:Gerrit.Meixner@hs-heilbronn.de">
+                                Gerrit.Meixner@hs-heilbronn.de
+                            </a></p>
+
+                            <p><strong>Dr. Dinh Hai DUNG – VGU</strong><br>
+                            <a href="mailto:dung.dh@vgu.edu.vn">
+                                dung.dh@vgu.edu.vn
+                            </a></p>
+
+                            <hr>
+
+                            <strong>CC:</strong>
+
+                            <p><strong>BIS Program</strong><br>
+                            <a href="mailto:bis@vgu.edu.vn">
+                                bis@vgu.edu.vn
+                            </a></p>
+
+                            <a class="btn"
+                               href="mailto:Gerrit.Meixner@hs-heilbronn.de,dung.dh@vgu.edu.vn?cc=bis@vgu.edu.vn&amp;subject=Semester%20Extension%20Request">
+                                Send Extension Request
+                            </a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+
+                    <div class="step-content">
+
+                        <h4>Obtain Approval from VGU</h4>
+
+                        <p>Students wait for official approval from VGU via email.</p>
+
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+
+                    <div class="step-content">
+
+                        <h4>Forward VGU Approval to HHN</h4>
+
+                        <p>Once VGU approval has been received, students must forward the approval email to the following recipients:</p>
+
+                        <div class="info-box">
+
+                            <strong>To:</strong>
+
+                            <p><strong>Prof. Gerrit Meixner</strong><br>
+                            <a href="mailto:Gerrit.Meixner@hs-heilbronn.de">
+                                Gerrit.Meixner@hs-heilbronn.de
+                            </a></p>
+
+                            <p><strong>HHN International Office – Incoming Team</strong><br>
+                            <a href="mailto:io-incomings@hs-heilbronn.de">
+                                io-incomings@hs-heilbronn.de
+                            </a></p>
+
+                            <button class="btn btn-outline"
+                                onclick="copyEmails(this)">
+                                Copy Email Addresses
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+
+                    <div class="step-content">
+
+                        <h4>Complete Extension Procedures at HHN</h4>
+
+                        <p>Students follow the further instructions provided by HHN to complete the required semester extension procedures.</p>
+
+                    </div>
+                </div>
+
+            </div>
+        </details>
+
+    </div>
+</details>
+
+<!-- 7. CONTACT AND SUPPORT -->
+
+<details class="section">
+    <summary>
+        Contact &amp; Support
+        <span class="subtitle">Academic representatives and international offices</span>
+    </summary>
+
+    <div class="content">
+
+        <p>For questions or assistance regarding your exchange semester, please contact the relevant representatives or offices below.</p>
+
+        <div class="contact-group">
+
+            <h3>Vietnamese-German University (VGU)</h3>
+
+            <div class="contact-person">
+                <strong>Dr. Dinh Hai DUNG</strong>
+                <p class="role">BIS Program Coordinator</p>
+                <a href="mailto:dung.dh@vgu.edu.vn">
+                    dung.dh@vgu.edu.vn
+                </a>
+            </div>
+
+            <div class="contact-person">
+                <strong>Ms. Ha Thi Kim Chung</strong>
+                <p class="role">BIS Program Office</p>
+                <p>
+                    <a href="mailto:chung.htk2@vgu.edu.vn">
+                        chung.htk2@vgu.edu.vn
+                    </a>
+                </p>
+                <p class="role">General program email</p>
+                <a href="mailto:bis@vgu.edu.vn">
+                    bis@vgu.edu.vn
+                </a>
+            </div>
+
+            <div class="contact-person">
+                <strong>International Office – Outgoing Team</strong>
+                <p>
+                    <a href="mailto:Outgoings@vgu.edu.vn">
+                        Outgoings@vgu.edu.vn
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="contact-group">
+
+            <h3>Heilbronn University (HHN)</h3>
+
+            <div class="contact-person">
+                <strong>Prof. Dr.-Ing. Gerrit Meixner</strong>
+                <p class="role">Academic Director at Heilbronn University</p>
+                <a href="mailto:Gerrit.Meixner@hs-heilbronn.de">
+                    Gerrit.Meixner@hs-heilbronn.de
+                </a>
+            </div>
+
+            <div class="contact-person">
+                <strong>International Office – Incoming Team</strong>
+                <p>
+                    <a href="mailto:io-incomings@hs-heilbronn.de">
+                        io-incomings@hs-heilbronn.de
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</details>
+
+</main>
+
+<footer>
+    <strong>BIS Student Portal</strong><br>
+    Master of Business Information Systems<br>
+    Vietnamese-German University (VGU)<br>
+    Contact: <a href="mailto:bis@vgu.edu.vn">bis@vgu.edu.vn</a>
+</footer>
+
+<script>
+async function copyEmails(button) {
+    const emails =
+        "Gerrit.Meixner@hs-heilbronn.de; io-incomings@hs-heilbronn.de";
+
+    try {
+        await navigator.clipboard.writeText(emails);
+        button.textContent = "Copied!";
+        setTimeout(function() {
+            button.textContent = "Copy Email Addresses";
+        }, 2000);
+    } catch (error) {
+        window.prompt("Copy the email addresses below:", emails);
+    }
+}
+</script>
+
+</body>
+</html>
