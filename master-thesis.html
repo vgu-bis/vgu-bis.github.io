@@ -383,6 +383,155 @@ footer {
         flex-wrap: wrap;
     }
 }
+    
+/* THESIS OVERVIEW - FEATURED SECTION */
+
+.thesis-overview {
+    background: #ffffff;
+    border: 1px solid #a51c30;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.overview-header {
+    background: #a51c30;
+    color: #ffffff;
+    padding: 26px 30px;
+}
+
+.overview-header h2 {
+    color: #ffffff;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.overview-header p {
+    color: #ffffff;
+    margin: 0;
+    font-size: 16px;
+}
+
+.overview-content {
+    padding: 28px 30px;
+}
+
+.overview-content h3 {
+    color: #a51c30;
+    margin-top: 0;
+}
+
+.overview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0 26px;
+}
+
+.overview-stat {
+    background: #f5f5f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 22px 12px;
+    text-align: center;
+}
+
+.overview-icon {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.overview-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #a51c30;
+    margin-bottom: 6px;
+}
+
+.overview-label {
+    color: #555555;
+    font-size: 15px;
+}
+
+.credit-structure {
+    background: #f9eff1;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 24px 0;
+}
+
+.credit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.credit-value {
+    color: #a51c30;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.credit-label {
+    color: #555555;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.overview-guidelines {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 24px;
+    margin-top: 24px;
+}
+
+.procedures-heading {
+    margin: 32px 0 20px;
+}
+
+.procedures-heading h2 {
+    color: #333333;
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.procedures-heading p {
+    color: #666666;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .overview-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .overview-header,
+    .overview-content {
+        padding: 20px;
+    }
+
+    .overview-value {
+        font-size: 23px;
+    }
+
+    .credit-value {
+        font-size: 19px;
+    }
+
+    .credit-structure {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .credit-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 </style>
 </head>
 
