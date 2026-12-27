@@ -1,1 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ | BIS Student Portal</title>
 
+<style>
+:root {
+    --red: #a51c30;
+    --gray: #f3f4f6;
+    --text: #333333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--gray);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    border-bottom: 4px solid var(--red);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48%;
+    height: 100%;
+    background-image:
+        linear-gradient(
+            to right,
+            white 0%,
+            rgba(255,255,255,0.75) 15%,
+            transparent 55%
+        ),
+        url("bis-header-lineart.png.png");
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(255,255,255,0.65) 48%,
+        rgba(120,190,255,0.25) 52%,
+        transparent 65%
+    );
+    background-size: 200% 100%;
+    background-position: -100% 0;
+    animation: lightSweep 5s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes lightSweep {
+    0% {
+        background-position: -100% 0;
+    }
+
+    70%, 100% {
+        background-position: 100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header::after {
+        animation: none;
+    }
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    width: 110px;
+    height: auto;
+}
+
+.header-text h1 {
+    color: var(--red);
+    font-size: 23px;
+    margin: 0;
+}
+
+.header-text p {
+    color: #666;
+    font-size: 14px;
+    margin: 3px 0 0;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 20px 40px;
+}
+
+.back-home {
+    color: var(--red);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+.page-title {
+    color: var(--red);
+    font-size: 32px;
+    margin: 20px 0 5px;
+}
+
+.page-subtitle {
+    color: #666;
+    margin: 0 0 25px;
+}
+
+/* FAQ ACCORDION */
+
+.faq-item {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.faq-item > summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--red);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item > summary:hover {
+    background: #fafafa;
+}
+
+.question-icon {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.question-text {
+    flex: 1;
+}
+
+.faq-item > summary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--red);
+    border-bottom: 2px solid var(--red);
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    margin-right: 4px;
+}
+
+.faq-item[open] > summary::after {
+    transform: rotate(225deg);
+}
+
+.faq-answer {
+    border-top: 1px solid #eeeeee;
+    padding: 16px 22px 20px;
+    font-size: 15px;
+}
+
+.faq-answer p {
+    margin: 0 0 12px;
+}
+
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.faq-answer ul {
+    padding-left: 22px;
+    margin: 8px 0 14px;
+}
+
+.faq-answer li {
+    margin-bottom: 6px;
+}
+
+.faq-answer li::marker {
+    color: var(--red);
+}
+
+/* IMPORTANT NOTE */
+
+.important-note {
+    background: #fff8e1;
+    border-left: 3px solid #c58b26;
+    border-radius: 5px;
+    padding: 12px 15px;
+    margin: 14px 0;
+    font-size: 14px;
+}
+
+/* INTERNAL LINKS */
+
+.related-link {
+    display: inline-block;
+    color: var(--red);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 4px;
+}
+
+.related-link:hover {
+    text-decoration: underline;
+}
+
+summary:focus-visible,
+a:focus-visible {
+    outline: 3px solid #537ca4;
+    outline-offset: 3px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: white;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.contact-box h3 {
+    color: var(--red);
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.contact-box p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.contact-box a {
+    color: var(--red);
+    text-decoration: none;
+}
+
+.contact-box a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 20px;
+    border-top: 1px solid #dddddd;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 900px) {
+    header::before,
+    header::after {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    .header-inner {
+        gap: 12px;
+    }
+
+    .logo {
+        width: 75px;
+    }
+
+    .header-text h1 {
+        font-size: 17px;
+    }
+
+    .header-text p {
+        font-size: 12px;
+    }
+
+    main {
+        padding: 18px 12px 30px;
+    }
+
+    .page-title {
+        font-size: 27px;
+    }
+
+    .page-subtitle {
+        font-size: 14px;
+    }
+
+    .faq-item > summary {
+        font-size: 15px;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .faq-answer {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    .contact-box {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+
+        <img src="BIS logo new.jpg"
+             alt="BIS Logo"
+             class="logo">
+
+        <div class="header-text">
+            <h1>Master of Business Information Systems</h1>
+            <p>Vietnamese-German University</p>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <a href="index.html" class="back-home">
+        ← Back to Home
+    </a>
+
+    <h1 class="page-title">
+        Frequently Asked Questions
+    </h1>
+
+    <p class="page-subtitle">
+        Answers to common questions from BIS students.
+    </p>
+
+    <!-- QUESTION 1: SCHOLARSHIPS -->
+
+    <details class="faq-item">
+
+        <summary>
+            <span class="question-icon" aria-hidden="true">?</span>
+
+            <span class="question-text">
+                What types of scholarships are available,
+                and how can I apply?
+            </span>
+        </summary>
+
+        <div class="faq-answer">
+
+            <p>
+                The following scholarships may be available
+                to BIS students:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>VGU Merit Scholarship:</strong>
+                    Awarded by VGU for each regular semester.
+                </li>
+
+                <li>
+                    <strong>DAAD Study Stay Scholarship:</strong>
+                    Provided by HHN and DAAD for an exchange semester.
+                </li>
+
+                <li>
+                    <strong>Research Scholarship</strong>
+                </li>
+
+                <li>
+                    <strong>BW Scholarship</strong>
+                </li>
+            </ul>
+
+            <p>
+                Scholarship availability varies from
+                semester to semester.
+            </p>
+
+            <p>
+                Details and application instructions for
+                exchange scholarships will be communicated
+                by the BIS program and VGU International Office
+                before each exchange semester.
+            </p>
+
+            <a href="scholarship.html" class="related-link">
+                Scholarship Information →
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- QUESTION 2: DOUBLE DEGREE -->
+
+    <details class="faq-item">
+
+        <summary>
+            <span class="question-icon" aria-hidden="true">?</span>
+
+            <span class="question-text">
+                What are the requirements for obtaining
+                a double degree?
+            </span>
+        </summary>
+
+        <div class="faq-answer">
+
+            <p>
+                To obtain a double degree, students must:
+            </p>
+
+            <ul>
+                <li>
+                    Complete
+                    <strong>one exchange semester at HHN.</strong>
+                </li>
+
+                <li>
+                    Accumulate <strong>24 ECTS</strong>
+                    taught by German lecturers at either
+                    HHN or VGU.
+                </li>
+            </ul>
+
+            <div class="important-note">
+                ⚠ Students who do not participate in an
+                exchange semester are not eligible to
+                receive the German degree.
+            </div>
+
+            <a href="international-exchange.html"
+               class="related-link">
+                International Exchange →
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- QUESTION 3: DEGREE OPTION AFTER COMPLETION -->
+
+    <details class="faq-item">
+
+        <summary>
+            <span class="question-icon" aria-hidden="true">?</span>
+
+            <span class="question-text">
+                Can I change my degree option after
+                completing the program?
+            </span>
+        </summary>
+
+        <div class="faq-answer">
+
+            <p>
+                <strong>No.</strong>
+                Once the program has been completed,
+                the degree option (single degree or double
+                degree) cannot be changed.
+            </p>
+
+        </div>
+
+    </details>
+
+    <!-- QUESTION 4: SWITCHING TO SINGLE DEGREE -->
+
+    <details class="faq-item">
+
+        <summary>
+            <span class="question-icon" aria-hidden="true">?</span>
+
+            <span class="question-text">
+                When and how can I switch to a single degree?
+            </span>
+        </summary>
+
+        <div class="faq-answer">
+
+            <p>
+                The BIS program is a double-degree program
+                by default. Students who wish to switch to
+                a single degree must withdraw from the
+                exchange semester program and inform the
+                BIS coordination team
+                <strong>before Semester 3.</strong>
+            </p>
+
+        </div>
+
+    </details>
+
+    <!-- CONTACT -->
+
+    <div class="contact-box">
+
+        <h3>✉ Still Have Questions?</h3>
+
+        <p>
+            Please contact the BIS Program Office at
+            <a href="mailto:bis@vgu.edu.vn">
+                bis@vgu.edu.vn
+            </a>.
+        </p>
+
+    </div>
+
+</main>
+
+<footer>
+    BIS Student Portal | Vietnamese-German University
+</footer>
+
+</body>
+</html>
