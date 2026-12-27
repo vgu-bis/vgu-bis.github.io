@@ -1,1 +1,971 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarship | BIS Student Portal</title>
+
+<style>
+:root {
+    --red: #a51c30;
+    --gray: #f3f4f6;
+    --text: #333333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--gray);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    border-bottom: 4px solid var(--red);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48%;
+    height: 100%;
+    background-image:
+        linear-gradient(
+            to right,
+            white 0%,
+            rgba(255,255,255,0.75) 15%,
+            transparent 55%
+        ),
+        url("bis-header-lineart.png.png");
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(255,255,255,0.65) 48%,
+        rgba(120,190,255,0.25) 52%,
+        transparent 65%
+    );
+    background-size: 200% 100%;
+    background-position: -100% 0;
+    animation: lightSweep 5s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes lightSweep {
+    0% {
+        background-position: -100% 0;
+    }
+    70%, 100% {
+        background-position: 100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header::after {
+        animation: none;
+    }
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    width: 110px;
+    height: auto;
+}
+
+.header-text h1 {
+    color: var(--red);
+    font-size: 23px;
+    margin: 0;
+}
+
+.header-text p {
+    color: #666;
+    margin: 3px 0 0;
+    font-size: 14px;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 20px 40px;
+}
+
+.back-home {
+    color: var(--red);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+.page-title {
+    font-size: 32px;
+    color: var(--red);
+    margin: 20px 0 5px;
+}
+
+.page-subtitle {
+    color: #666;
+    margin: 0 0 25px;
+}
+
+.intro {
+    background: white;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.intro h2 {
+    color: var(--red);
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+.intro p {
+    margin: 0;
+}
+
+/* COLLAPSIBLE SECTIONS */
+
+.section {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.section > summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px 22px;
+    cursor: pointer;
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.section > summary::after {
+    content: "⌄";
+    color: var(--red);
+    font-size: 24px;
+    margin-left: auto;
+    transition: transform 0.2s;
+}
+
+.section[open] > summary::after {
+    transform: rotate(180deg);
+}
+
+.section > summary:hover {
+    background: #fafafa;
+}
+
+.section-icon {
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-heading h2 {
+    color: var(--red);
+    font-size: 19px;
+    margin: 0;
+}
+
+.section-heading p {
+    color: #777;
+    font-size: 13px;
+    margin: 2px 0 0;
+}
+
+.section-content {
+    border-top: 1px solid #eeeeee;
+    padding: 20px 22px;
+}
+
+.section-content p {
+    margin: 8px 0 14px;
+}
+
+/* FEATURED SECTION */
+
+.featured {
+    border: 2px solid var(--red);
+}
+
+.featured > summary {
+    background: var(--red);
+    color: white;
+    padding: 22px;
+}
+
+.featured > summary:hover {
+    background: #90182a;
+}
+
+.featured .section-heading h2 {
+    color: white;
+    font-size: 22px;
+}
+
+.featured .section-heading p {
+    color: #f5dce0;
+}
+
+.featured > summary::after {
+    color: white;
+}
+
+/* SCHOLARSHIP CARDS */
+
+.info-card {
+    background: #f6f6f6;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.info-card:last-child {
+    margin-bottom: 0;
+}
+
+.info-card h3 {
+    color: var(--red);
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.info-card h4 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.admission-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admission-list li {
+    padding: 8px 0;
+    font-weight: bold;
+}
+
+.admission-list li::before {
+    content: "◆";
+    color: var(--red);
+    font-size: 12px;
+    margin-right: 12px;
+}
+
+/* ENGLISH REQUIREMENT */
+
+.important-note {
+    background: #fff8e1;
+    border: 1px solid #f1e4b5;
+    border-radius: 9px;
+    padding: 20px;
+    margin: 16px 0;
+}
+
+.important-note h4 {
+    color: #92600e;
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 16px 0 10px;
+}
+
+.score-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.score-label {
+    color: #666;
+    font-size: 15px;
+}
+
+.score-value {
+    color: var(--red);
+    font-size: 30px;
+    font-weight: bold;
+    margin: 4px 0;
+}
+
+.score-caption {
+    font-size: 13px;
+    color: #777;
+}
+
+.equivalent {
+    text-align: center;
+    font-size: 14px;
+}
+
+.deadline {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #e5d8a6;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.deadline-icon {
+    font-size: 30px;
+}
+
+.deadline-label {
+    color: #666;
+    font-size: 13px;
+}
+
+.deadline-date {
+    color: var(--red);
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.deadline-description {
+    font-size: 14px;
+}
+
+/* BUTTONS */
+
+.link-button {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.link-button:hover {
+    background: #821426;
+}
+
+.link-button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+    outline: 3px solid #537ca4;
+    outline-offset: 3px;
+}
+
+/* COMPACT REFUND TIMELINE */
+
+.refund-timeline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 600px;
+    margin: 15px auto 0;
+}
+
+.timeline-step {
+    flex: 1;
+    background: white;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    padding: 10px;
+    text-align: center;
+}
+
+.timeline-step strong {
+    display: block;
+    font-size: 14px;
+}
+
+.timeline-step span {
+    display: block;
+    color: #777;
+    font-size: 12px;
+}
+
+.timeline-arrow {
+    color: var(--red);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.timeline-highlight {
+    background: #f9e9ec;
+    border-color: #e4b9c0;
+    color: var(--red);
+}
+
+.timeline-highlight span {
+    color: var(--red);
+}
+
+/* USEFUL LINKS */
+
+.resource-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #f6f6f6;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    color: var(--red);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.resource-link:last-child {
+    margin-bottom: 0;
+}
+
+.resource-link:hover {
+    background: #f9e9ec;
+}
+
+/* CONTACT */
+
+.contact-card {
+    background: #f6f6f6;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.contact-card a {
+    color: var(--red);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 20px;
+    border-top: 1px solid #ddd;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 900px) {
+    header::before,
+    header::after {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    .header-inner {
+        gap: 12px;
+    }
+
+    .logo {
+        width: 75px;
+    }
+
+    .header-text h1 {
+        font-size: 17px;
+    }
+
+    .header-text p {
+        font-size: 12px;
+    }
+
+    main {
+        padding: 18px 12px 30px;
+    }
+
+    .page-title {
+        font-size: 27px;
+    }
+
+    .section > summary {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .featured .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .section-content {
+        padding: 14px;
+    }
+
+    .info-card,
+    .important-note,
+    .intro {
+        padding: 15px;
+    }
+
+    .refund-timeline {
+        gap: 6px;
+    }
+
+    .timeline-step {
+        padding: 8px 5px;
+    }
+
+    .timeline-step strong {
+        font-size: 12px;
+    }
+
+    .timeline-step span {
+        font-size: 11px;
+    }
+
+    .timeline-arrow {
+        font-size: 20px;
+    }
+
+    .link-button {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <img src="BIS logo new.jpg"
+             alt="BIS Logo"
+             class="logo">
+
+        <div class="header-text">
+            <h1>Master of Business Information Systems</h1>
+            <p>Vietnamese-German University</p>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <a href="index.html" class="back-home">
+        ← Back to Home
+    </a>
+
+    <h1 class="page-title">Scholarship</h1>
+
+    <p class="page-subtitle">
+        Scholarship opportunities and financial support
+        for BIS students at Vietnamese-German University (VGU).
+    </p>
+
+    <div class="intro">
+        <h2>Scholarship Opportunities for BIS Students</h2>
+        <p>
+            The Master of Business Information Systems (BIS)
+            program offers scholarship opportunities to support
+            students in their academic journey at VGU and during
+            their exchange semester (study stays) in Germany.
+        </p>
+    </div>
+
+    <!-- 1. ADMISSION SCHOLARSHIPS -->
+
+    <details class="section">
+        <summary>
+            <span class="section-icon">🎓</span>
+
+            <div class="section-heading">
+                <h2>Admission Scholarships</h2>
+                <p>Scholarship opportunities at admission</p>
+            </div>
+        </summary>
+
+        <div class="section-content">
+
+            <div class="info-card">
+                <ul class="admission-list">
+                    <li>Admission Merit Scholarship</li>
+                    <li>AFS Scholarship</li>
+                    <li>Early Bird</li>
+                </ul>
+            </div>
+
+            <p>
+                For general information on VGU scholarships,
+                including eligibility criteria and scholarship
+                policies, please visit the official VGU website.
+            </p>
+
+            <a class="link-button"
+               href="https://vgu.edu.vn/vi/scholarships-for-master-programs"
+               target="_blank"
+               rel="noopener noreferrer">
+                VGU Scholarship Information ↗
+            </a>
+
+        </div>
+    </details>
+
+    <!-- 2. SCHOLARSHIPS FOR CURRENT STUDENTS -->
+
+    <details class="section featured" open>
+        <summary>
+            <span class="section-icon">🏅</span>
+
+            <div class="section-heading">
+                <h2>Scholarships for Current Students</h2>
+                <p>
+                    Academic merit and international
+                    mobility scholarships
+                </p>
+            </div>
+        </summary>
+
+        <div class="section-content">
+
+            <!-- MERIT SCHOLARSHIP -->
+
+            <div class="info-card">
+
+                <h3>🏅 Merit Scholarship</h3>
+
+                <p>
+                    Merit Scholarships are awarded based on
+                    students' <strong>GPA in each semester.</strong>
+                </p>
+
+                <div class="important-note">
+
+                    <h4>
+                        ⚠ Important – English Language Requirement
+                    </h4>
+
+                    <p>
+                        Students who have not yet submitted proof
+                        of English language proficiency must submit
+                        an English language certificate or an official
+                        Confirmation of English as the Medium of
+                        Instruction (MOI) for their Bachelor's degree
+                        program before the deadline below.
+                    </p>
+
+                    <div class="score-grid">
+
+                        <div class="score-card">
+                            <div class="score-label">
+                                IELTS Academic
+                            </div>
+                            <div class="score-value">6.0</div>
+                            <div class="score-caption">
+                                Minimum score
+                            </div>
+                        </div>
+
+                        <div class="score-card">
+                            <div class="score-label">
+                                TOEFL iBT
+                            </div>
+                            <div class="score-value">60</div>
+                            <div class="score-caption">
+                                Minimum score
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <p class="equivalent">
+                        Or an equivalent English language certificate.
+                    </p>
+
+                    <div class="deadline">
+
+                        <div class="deadline-icon">📅</div>
+
+                        <div>
+                            <div class="deadline-label">
+                                Submission Deadline
+                            </div>
+
+                            <div class="deadline-date">
+                                Before 31 March
+                            </div>
+
+                            <div class="deadline-description">
+                                of the first academic year.
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    For more information on eligibility criteria
+                    and merit scholarship regulations, please
+                    visit the official VGU website.
+                </p>
+
+                <a class="link-button"
+                   href="https://vgu.edu.vn/merit-scholarships-for-60-of-full-time-master-students"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    VGU Merit Scholarship Information ↗
+                </a>
+
+            </div>
+
+            <!-- DAAD STUDY STAY SCHOLARSHIP -->
+
+            <div class="info-card">
+
+                <h3>🌐 DAAD Study Stay Scholarship</h3>
+
+                <p style="color:#777; font-size:14px;">
+                    German Academic Exchange Service (DAAD)
+                </p>
+
+                <p>
+                    The DAAD Study Stay Scholarship provides
+                    financial support for eligible BIS students
+                    undertaking a study stay at Heilbronn
+                    University (HHN), Germany.
+                </p>
+
+                <p>
+                    For more information on scholarship eligibility,
+                    benefits and application procedures, please
+                    visit the official VGU website.
+                </p>
+
+                <a class="link-button"
+                   href="https://vgu.edu.vn/from-the-german-academic-exchange-service-daad-"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    DAAD Scholarship Information ↗
+                </a>
+
+            </div>
+
+        </div>
+    </details>
+
+    <!-- 3. SCHOLARSHIP REFUND -->
+
+    <details class="section">
+        <summary>
+            <span class="section-icon">💳</span>
+
+            <div class="section-heading">
+                <h2>Scholarship Refund</h2>
+                <p>
+                    Refund timeline and bank account requirements
+                </p>
+            </div>
+        </summary>
+
+        <div class="section-content">
+
+            <div class="info-card">
+
+                <h4>📅 Merit Scholarship Refund Timeline</h4>
+
+                <p>
+                    Merit scholarship refunds will be processed
+                    at the <strong>end of the following semester.</strong>
+                </p>
+
+                <div class="refund-timeline">
+
+                    <div class="timeline-step">
+                        <strong>Current Semester</strong>
+                        <span>Scholarship Awarded</span>
+                    </div>
+
+                    <div class="timeline-arrow">→</div>
+
+                    <div class="timeline-step timeline-highlight">
+                        <strong>Following Semester</strong>
+                        <span>Refund at Semester End</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="info-card">
+
+                <h4>🏦 Bank Account Requirement</h4>
+
+                <p>
+                    Students are required to have a
+                    <strong>Vietcombank (VCB) account</strong>
+                    to receive their scholarship refunds.
+                </p>
+
+                <p>
+                    Students who do not have a VCB account
+                    should visit the nearest Vietcombank branch
+                    to open one.
+                </p>
+
+            </div>
+
+        </div>
+    </details>
+
+    <!-- 4. REGULATIONS AND USEFUL LINKS -->
+
+    <details class="section">
+        <summary>
+            <span class="section-icon">📄</span>
+
+            <div class="section-heading">
+                <h2>Scholarship Regulations &amp; Useful Links</h2>
+                <p>Official information and supporting documents</p>
+            </div>
+        </summary>
+
+        <div class="section-content">
+
+            <a class="resource-link"
+               href="https://vgu.edu.vn/vi/scholarships-for-master-programs"
+               target="_blank"
+               rel="noopener noreferrer">
+                <span>VGU Scholarships for Master Programs</span>
+                <span>↗</span>
+            </a>
+
+            <a class="resource-link"
+               href="https://vgu.edu.vn/merit-scholarships-for-60-of-full-time-master-students"
+               target="_blank"
+               rel="noopener noreferrer">
+                <span>VGU Merit Scholarship</span>
+                <span>↗</span>
+            </a>
+
+            <a class="resource-link"
+               href="https://vgu.edu.vn/from-the-german-academic-exchange-service-daad-"
+               target="_blank"
+               rel="noopener noreferrer">
+                <span>DAAD Scholarship</span>
+                <span>↗</span>
+            </a>
+
+        </div>
+    </details>
+
+    <!-- 5. CONTACT AND SUPPORT -->
+
+    <details class="section">
+        <summary>
+            <span class="section-icon">✉️</span>
+
+            <div class="section-heading">
+                <h2>Contact &amp; Support</h2>
+                <p>Scholarship-related inquiries</p>
+            </div>
+        </summary>
+
+        <div class="section-content">
+
+            <p>
+                For scholarship-related inquiries, please contact
+                the Academic and Student Affairs Office (ASA).
+            </p>
+
+            <div class="contact-card">
+
+                <strong>
+                    Academic and Student Affairs Office (ASA)
+                </strong>
+
+                <p style="margin-bottom:0;">
+                    ✉
+                    <a href="mailto:scholarships@vgu.edu.vn">
+                        scholarships@vgu.edu.vn
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+    </details>
+
+</main>
+
+<footer>
+    BIS Student Portal | Vietnamese-German University
+</footer>
+
+</body>
+</html>
