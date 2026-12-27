@@ -27,6 +27,49 @@ header {
     display: flex;
     align-items: center;
     gap: 25px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48%;
+    height: 100%;
+    background-image:
+        linear-gradient(to right, white, transparent 35%),
+        url("bis-header.png");
+    background-size: cover;
+    background-position: center right;
+    animation: digitalPulse 5s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes digitalPulse {
+    0%, 100% {
+        opacity: 0.85;
+        filter: brightness(1);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.18);
+    }
+}
+
+@media (max-width: 900px) {
+    header::before {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header::before {
+        animation: none;
+    }
 }
 .logo {
     width: 160px;
