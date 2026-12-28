@@ -1,1 +1,243 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Access | BIS Student Portal</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 36px;
+    border-radius: 16px;
+    border-top: 5px solid #a51c30;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.logo {
+    width: 110px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #a51c30;
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.university {
+    color: #666;
+    font-size: 14px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 24px 0;
+}
+
+.lock-icon {
+    font-size: 32px;
+    color: #a51c30;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.password-box {
+    position: relative;
+    margin-top: 24px;
+}
+
+input {
+    width: 100%;
+    padding: 15px 45px 15px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #a51c30;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.access-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    background: #a51c30;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.access-button:hover {
+    background: #851627;
+}
+
+.error {
+    color: #a51c30;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.support {
+    margin-top: 26px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.7;
+}
+
+a {
+    color: #a51c30;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    margin-top: 24px;
+    font-size: 11px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <img src="BIS%20logo%20new.jpg"
+         alt="BIS Logo"
+         class="logo">
+
+    <h1>BIS Student Portal</h1>
+
+    <div class="university">
+        Vietnamese-German University
+    </div>
+
+    <hr>
+
+    <i class="fa-solid fa-lock lock-icon"></i>
+
+    <h2>Student Access</h2>
+
+    <p class="description">
+        This portal is intended for
+        <strong>currently enrolled BIS students only.</strong>
+    </p>
+
+    <p class="description">
+        Please enter the access code provided
+        in your enrolment email.
+    </p>
+
+    <form id="loginForm">
+
+        <div class="password-box">
+
+            <input type="password"
+                   id="accessCode"
+                   placeholder="Enter access code"
+                   aria-label="Access code"
+                   required>
+
+            <button type="button"
+                    class="toggle-password"
+                    aria-label="Show or hide access code"
+                    onclick="togglePassword()">
+                <i id="eyeIcon" class="fa-solid fa-eye"></i>
+            </button>
+
+        </div>
+
+        <button type="submit" class="access-button">
+            Access Student Portal
+        </button>
+
+        <div id="errorMessage" class="error"
+             role="alert"></div>
+
+    </form>
+
+    <div class="support">
+        For access-related inquiries, please contact:<br>
+        <a href="mailto:bis@vgu.edu.vn">
+            bis@vgu.edu.vn
+        </a>
+    </div>
+
+    <div class="footer">
+        BIS Student Portal | Vietnamese-German University
+    </div>
+
+</div>
+
+<script src="auth.js"></script>
+
+<script>
+function togglePassword() {
+    const input = document.getElementById("accessCode");
+    const icon = document.getElementById("eyeIcon");
+
+    if (input.type === "password") {
+        input.type = "text";
+        icon.className = "fa-solid fa-eye-slash";
+    } else {
+        input.type = "password";
+        icon.className = "fa-solid fa-eye";
+    }
+}
+</script>
+
+</body>
+</html>
